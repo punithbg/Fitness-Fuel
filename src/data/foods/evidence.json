@@ -1,0 +1,3278 @@
+{
+  "apple": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-319",
+        "name": "Apples, eating, raw, flesh and skin",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "51",
+          "protein": "0.6",
+          "fat": "0.5",
+          "carbs": "11.6",
+          "sugar": "11.6",
+          "fiber": "1.2"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 30,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F000110",
+        "name": "Apple, red skin, unpeeled, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 242,
+          "protein": 0.2,
+          "fat": 0,
+          "carbs": 12.7,
+          "sugar": 12.4,
+          "fiber": 2.5
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 602,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L1153",
+        "name": "Apple, flesh & skin, raw, combined varieties",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 196,
+          "protein": 0.21,
+          "fat": 0.3,
+          "carbs": 10.7,
+          "sugar": 10.4,
+          "fiber": 2
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1434,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "171688",
+        "name": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 52,
+          "protein": 0.26,
+          "carbs": 13.8,
+          "fat": 0.17,
+          "fiber": 2.4,
+          "sugar": 10.4
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1696",
+        "name": "Apple, raw, with skin",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 52,
+          "protein": 0.26,
+          "carbs": 13.81,
+          "fat": 0.17,
+          "fiber": 1.9,
+          "sugar": 10.39
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1696",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:03.410Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "banana": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-318",
+        "name": "Bananas, flesh only",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "81",
+          "protein": "1.2",
+          "fat": "0.1",
+          "carbs": "20.3",
+          "sugar": "18.1",
+          "fiber": "1.4"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 100,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F000262",
+        "name": "Banana, cavendish, peeled, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 399,
+          "protein": 1.4,
+          "fat": 0.2,
+          "carbs": 19.9,
+          "sugar": 13.4,
+          "fiber": 2.2
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 609,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L1101",
+        "name": "Banana, yellow, ripened, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 382,
+          "protein": 1.03,
+          "fat": 0.3,
+          "carbs": 20.8,
+          "sugar": 15.2,
+          "fiber": 1.8
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1456,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "173944",
+        "name": "Bananas, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 89,
+          "protein": 1.09,
+          "carbs": 22.8,
+          "fat": 0.33,
+          "fiber": 2.6,
+          "sugar": 12.2
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1704",
+        "name": "Banana, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 89,
+          "protein": 1.09,
+          "carbs": 22.84,
+          "fat": 0.33,
+          "fiber": 1.74,
+          "sugar": 12.23
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1704",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:03.749Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "orange": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-327",
+        "name": "Oranges, flesh only",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "36",
+          "protein": "0.8",
+          "fat": "0.2",
+          "carbs": "8.2",
+          "sugar": "8.2",
+          "fiber": "1.2"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1826,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F006277",
+        "name": "Orange, peeled, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 174,
+          "protein": 1,
+          "fat": 0,
+          "carbs": 8.2,
+          "sugar": 8.2,
+          "fiber": 2.3
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 670,
+        "derivation": "Recipe",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L1182",
+        "name": "Orange, peeled, seeded, fresh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 159,
+          "protein": 1.06,
+          "fat": 0.05,
+          "carbs": 8.17,
+          "sugar": 8.15,
+          "fiber": 1.8
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1570,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "169097",
+        "name": "Oranges, raw, all commercial varieties",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 47,
+          "protein": 0.94,
+          "carbs": 11.8,
+          "fat": 0.12,
+          "fiber": 2.4,
+          "sugar": 9.35
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1722",
+        "name": "Orange, all commercial varieties, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 47,
+          "protein": 0.94,
+          "carbs": 11.75,
+          "fat": 0.12,
+          "fiber": 1.79,
+          "sugar": 9.35
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1722",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:04.060Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "mango": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-378",
+        "name": "Mangoes, ripe, flesh only, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 48,
+          "protein": 0.7,
+          "fat": 0.6,
+          "carbs": 10.7,
+          "sugar": 10.4,
+          "fiber": 1.1
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1609,
+        "derivation": "PHE, Nutrient analysis of fresh and processed fruit and vegetables with respect to fibre, 2017",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F005299",
+        "name": "Mango, peeled, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 224,
+          "protein": 0.4,
+          "fat": 0,
+          "carbs": 12.6,
+          "sugar": 12.1,
+          "fiber": 1.3
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 657,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L101",
+        "name": "Mango, flesh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 264,
+          "protein": 0.5,
+          "fat": 0.2,
+          "carbs": 14.6,
+          "sugar": 14.1,
+          "fiber": 1.5
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1553,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "169910",
+        "name": "Mangos, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 60,
+          "protein": 0.82,
+          "carbs": 15,
+          "fat": 0.38,
+          "fiber": 1.6,
+          "sugar": 13.7
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1603",
+        "name": "Mango, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 60,
+          "protein": 0.82,
+          "carbs": 14.98,
+          "fat": 0.38,
+          "fiber": 1.6,
+          "sugar": 13.66
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1603",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:04.375Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "watermelon": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-296",
+        "name": "Melon, watermelon, flesh only",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "31",
+          "protein": "0.5",
+          "fat": "0.3",
+          "carbs": "7.1",
+          "sugar": "7.1",
+          "fiber": "N"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1644,
+        "derivation": "Reviewed 2013. Fruit and Nut Supplement (1992), 14-165, with carotenoid data from LGC 'Determination of cis carotenoids in foodstuffs' 1997. Vitamin K1 Bolton-Smith et al, Br.J. Nutr 83, 2000",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F005520",
+        "name": "Melon, watermelon, peeled, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 130,
+          "protein": 0.6,
+          "fat": 0,
+          "carbs": 7.1,
+          "sugar": 6.8,
+          "fiber": 0.4
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 664,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L1121",
+        "name": "Watermelon, flesh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 151,
+          "protein": 0.86,
+          "fat": 0.2,
+          "carbs": 7.6,
+          "sugar": 7.6,
+          "fiber": 0.5
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1654,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "167765",
+        "name": "Watermelon, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 30,
+          "protein": 0.61,
+          "carbs": 7.55,
+          "fat": 0.15,
+          "fiber": 0.4,
+          "sugar": 6.2
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1691",
+        "name": "Watermelon, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 30,
+          "protein": 0.61,
+          "carbs": 7.55,
+          "fat": 0.15,
+          "fiber": 0.4,
+          "sugar": 6.2
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1691",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:04.713Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 4,
+      "sugar": 5
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "grapes": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-350",
+        "name": "Grapes, average",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "65",
+          "protein": "0.7",
+          "fat": "0.2",
+          "carbs": "16.1",
+          "sugar": "16.1",
+          "fiber": "1.3"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1242,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F004260",
+        "name": "Grape, green, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 277,
+          "protein": 0.8,
+          "fat": 0,
+          "carbs": 15.8,
+          "sugar": 15.4,
+          "fiber": 1
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 636,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L1018",
+        "name": "Grape, red or green, seedless, raw, European type",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 282,
+          "protein": 0.75,
+          "fat": 0.16,
+          "carbs": 15.5,
+          "sugar": 15.5,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1516,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "174683",
+        "name": "Grapes, red or green (European type, such as Thompson seedless), raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 69,
+          "protein": 0.72,
+          "carbs": 18.1,
+          "fat": 0.16,
+          "fiber": 0.9,
+          "sugar": 15.5
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/174683/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1718",
+        "name": "Grape, red or green (European type, such as Thompson seedless), adherent skin, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 69,
+          "protein": 0.72,
+          "carbs": 18.1,
+          "fat": 0.16,
+          "fiber": 1.2,
+          "sugar": 15.48
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1718",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:05.027Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "pineapple": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-376",
+        "name": "Pineapple, flesh only, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 45,
+          "protein": 0.5,
+          "fat": 0.1,
+          "carbs": 11.4,
+          "sugar": 11.4,
+          "fiber": 1.2
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 2048,
+        "derivation": "PHE, Nutrient analysis of fresh and processed fruit and vegetables with respect to fibre, 2017",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F006702",
+        "name": "Pineapple, peeled, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 165,
+          "protein": 0.5,
+          "fat": 0,
+          "carbs": 8.6,
+          "sugar": 8.6,
+          "fiber": 1.3
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 691,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L144",
+        "name": "Pineapple, flesh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 210,
+          "protein": 0.5,
+          "fat": 0.2,
+          "carbs": 11.4,
+          "sugar": 11.4,
+          "fiber": 2.1
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1609,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "169124",
+        "name": "Pineapple, raw, all varieties",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 50,
+          "protein": 0.54,
+          "carbs": 13.1,
+          "fat": 0.12,
+          "fiber": 1.4,
+          "sugar": 9.85
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/169124/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1734",
+        "name": "Pineapple, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 50,
+          "protein": 0.54,
+          "carbs": 13.12,
+          "fat": 0.12,
+          "fiber": 1.4,
+          "sugar": 9.85
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1734",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:05.343Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "strawberry": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-324",
+        "name": "Strawberries, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "30",
+          "protein": "0.6",
+          "fat": "0.5",
+          "carbs": "6.1",
+          "sugar": "6.1",
+          "fiber": "3.8"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 2624,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F008952",
+        "name": "Strawberry, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 132,
+          "protein": 0.7,
+          "fat": 0.2,
+          "carbs": 5.6,
+          "sugar": 5.5,
+          "fiber": 2.1
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 720,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L1016",
+        "name": "Strawberry, raw, New Zealand",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 137,
+          "protein": 0.72,
+          "fat": 0.35,
+          "carbs": 6.57,
+          "sugar": 6.52,
+          "fiber": 1.8
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1643,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "167762",
+        "name": "Strawberries, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 32,
+          "protein": 0.67,
+          "carbs": 7.68,
+          "fat": 0.3,
+          "fiber": 2,
+          "sugar": 4.89
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1749",
+        "name": "Strawberry, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 33,
+          "protein": 0.67,
+          "carbs": 7.68,
+          "fat": 0.3,
+          "fiber": 2.24,
+          "sugar": 4.89
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1749",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:07.092Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "avocado": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "14-386",
+        "name": "Avocado, Hass, flesh only",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 171,
+          "protein": 1.8,
+          "fat": 17.4,
+          "carbs": 1.7999999999999998,
+          "sugar": 0.4,
+          "fiber": 3.1
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 65,
+        "derivation": "PHE, Nutrient analysis of fresh and processed fruit and vegetables with respect to fibre, 2017",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F000162",
+        "name": "Avocado, hass, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 653,
+          "protein": 1.6,
+          "fat": 14.6,
+          "carbs": 2.2,
+          "sugar": 0,
+          "fiber": 5.9
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1370,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "L1159",
+        "name": "Avocado, 'Hass', New Zealand",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 871,
+          "protein": 1.78,
+          "fat": 22.7,
+          "carbs": 0.08,
+          "sugar": 0,
+          "fiber": 5.1
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1453,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "171705",
+        "name": "Avocados, raw, all commercial varieties",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 160,
+          "protein": 2,
+          "carbs": 8.53,
+          "fat": 14.7,
+          "fiber": 6.7,
+          "sugar": 0.66
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "1511",
+        "name": "Avocado, raw, all commercial varieties",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 160,
+          "protein": 2,
+          "carbs": 8.53,
+          "fat": 14.66,
+          "fiber": 6.7,
+          "sugar": 0.66
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=1511",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:48:07.409Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "carrot-raw": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-496",
+        "name": "Carrots, old, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "34",
+          "protein": "0.5",
+          "fat": "0.4",
+          "carbs": "7.7",
+          "sugar": "7.2",
+          "fiber": "3.9"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 541,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F002276",
+        "name": "Carrot, mature, peeled, fresh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 145,
+          "protein": 0.6,
+          "fat": 0,
+          "carbs": 6.6,
+          "sugar": 6.2,
+          "fiber": 3.2
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1413,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1114",
+        "name": "Carrot, flesh, fresh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 134,
+          "protein": 0.63,
+          "fat": 0.2,
+          "carbs": 6.8,
+          "sugar": 6.6,
+          "fiber": 2.8
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2592,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "170393",
+        "name": "Carrots, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 41,
+          "protein": 0.93,
+          "carbs": 9.58,
+          "fat": 0.24,
+          "fiber": 2.8,
+          "sugar": 4.74
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2380",
+        "name": "Carrot, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 41,
+          "protein": 0.93,
+          "carbs": 9.58,
+          "fat": 0.24,
+          "fiber": 2.44,
+          "sugar": 4.74
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2380",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:17.900Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "carrot-boiled": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-497",
+        "name": "Carrots, old, boiled in unsalted water",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "29",
+          "protein": "0.5",
+          "fat": "0.5",
+          "carbs": "6.0",
+          "sugar": "5.5",
+          "fiber": "2.8"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 539,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F002275",
+        "name": "Carrot, mature, peeled, fresh, boiled, drained",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 139,
+          "protein": 1.1,
+          "fat": 0.3,
+          "carbs": 5.1,
+          "sugar": 4.6,
+          "fiber": 3.3
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1415,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1115",
+        "name": "Carrot, flesh, fresh, boiled, drained, no salt added",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 144,
+          "protein": 0.63,
+          "fat": 0.22,
+          "carbs": 7.39,
+          "sugar": 7.17,
+          "fiber": 3
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2590,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "170394",
+        "name": "Carrots, cooked, boiled, drained, without salt",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 35,
+          "protein": 0.76,
+          "carbs": 8.22,
+          "fat": 0.18,
+          "fiber": 3,
+          "sugar": 3.45
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/170394/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2381",
+        "name": "Carrot, boiled, drained",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 35,
+          "protein": 0.76,
+          "carbs": 8.22,
+          "fat": 0.18,
+          "fiber": 2.7,
+          "sugar": 3.45
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2381",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:18.269Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "broccoli-raw": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-502",
+        "name": "Broccoli, green, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "34",
+          "protein": "4.3",
+          "fat": "0.6",
+          "carbs": "3.2",
+          "sugar": "1.9",
+          "fiber": "4.0"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 454,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F001905",
+        "name": "Broccoli, fresh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 134,
+          "protein": 4,
+          "fat": 0.4,
+          "carbs": 1.2,
+          "sugar": 1.2,
+          "fiber": 3.5
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1384,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1020",
+        "name": "Broccoli, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 113,
+          "protein": 3.78,
+          "fat": 0.5,
+          "carbs": 1.75,
+          "sugar": 1.75,
+          "fiber": 3.4
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2556,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "170379",
+        "name": "Broccoli, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 34,
+          "protein": 2.82,
+          "carbs": 6.64,
+          "fat": 0.37,
+          "fiber": 2.6,
+          "sugar": 1.7
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/170379/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2374",
+        "name": "Broccoli, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 34,
+          "protein": 2.82,
+          "carbs": 6.64,
+          "fat": 0.37,
+          "fiber": 2.4,
+          "sugar": 1.7
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2374",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:18.622Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "broccoli-boiled": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-503",
+        "name": "Broccoli, green, boiled in unsalted water",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "28",
+          "protein": "3.3",
+          "fat": "0.5",
+          "carbs": "2.8",
+          "sugar": "1.6",
+          "fiber": "2.8"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 453,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F001900",
+        "name": "Broccoli, fresh, boiled, drained",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 100,
+          "protein": 2.9,
+          "fat": 0.3,
+          "carbs": 1.2,
+          "sugar": 1.1,
+          "fiber": 2.5
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1386,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1022",
+        "name": "Broccoli, boiled, drained, no salt added",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 100,
+          "protein": 3.03,
+          "fat": 0.5,
+          "carbs": 1.75,
+          "sugar": 1.75,
+          "fiber": 3.4
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2550,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "169967",
+        "name": "Broccoli, cooked, boiled, drained, without salt",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 35,
+          "protein": 2.38,
+          "carbs": 7.18,
+          "fat": 0.41,
+          "fiber": 3.3,
+          "sugar": 1.39
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/169967/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2375",
+        "name": "Broccoli, boiled, drained",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 35,
+          "protein": 2.38,
+          "carbs": 7.18,
+          "fat": 0.41,
+          "fiber": 2.4,
+          "sugar": 1.39
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2375",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:18.967Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "spinach-raw": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-572",
+        "name": "Spinach, mature, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "25",
+          "protein": "2.8",
+          "fat": "0.8",
+          "carbs": "1.6",
+          "sugar": "1.5",
+          "fiber": "N"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 2590,
+        "derivation": "Reviewed 2013. IFR, The nutritional composition of retail vegetables in the UK, 1984-1987; with new LGC folate and carotenoid values. Vitamin K1 from Bolton-Smith et al, Br.J. Nutr 83, 2000",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F008761",
+        "name": "Spinach, Mature English, fresh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 82,
+          "protein": 2.4,
+          "fat": 0.3,
+          "carbs": 0.6,
+          "sugar": 0.6,
+          "fiber": 2.5
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1549,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1045",
+        "name": "Spinach, English, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 57,
+          "protein": 2.5,
+          "fat": 0.4,
+          "carbs": 0,
+          "sugar": 0,
+          "fiber": 2.2
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2815,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "168462",
+        "name": "Spinach, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 23,
+          "protein": 2.86,
+          "carbs": 3.63,
+          "fat": 0.39,
+          "fiber": 2.2,
+          "sugar": 0.42
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/168462/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2213",
+        "name": "Spinach, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 23,
+          "protein": 2.86,
+          "carbs": 3.63,
+          "fat": 0.39,
+          "fiber": 2.2,
+          "sugar": 0.42
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2213",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:19.317Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 4,
+      "sugar": 5
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "spinach-boiled": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-573",
+        "name": "Spinach, mature, boiled in unsalted water",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "19",
+          "protein": "2.2",
+          "fat": "0.8",
+          "carbs": "0.8",
+          "sugar": "0.8",
+          "fiber": "N"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 2589,
+        "derivation": "Reviewed 2013. IFR, The nutritional composition of retail vegetables in the UK, 1984-1987; with new LGC folate and carotenoid values. Vitamin K1 from Bolton-Smith et al, Br.J. Nutr 83, 2000",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F008760",
+        "name": "Spinach, Mature English, fresh, boiled, drained",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 97,
+          "protein": 2.8,
+          "fat": 0.4,
+          "carbs": 0.7,
+          "sugar": 0.7,
+          "fiber": 2.9
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1550,
+        "derivation": "Recipe",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1046",
+        "name": "Spinach, English, boiled, drained, no salt added",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 63,
+          "protein": 2.81,
+          "fat": 0.4,
+          "carbs": 0,
+          "sugar": 0,
+          "fiber": 2.3
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2813,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "168463",
+        "name": "Spinach, cooked, boiled, drained, without salt",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 23,
+          "protein": 2.97,
+          "carbs": 3.75,
+          "fat": 0.26,
+          "fiber": 2.4,
+          "sugar": 0.43
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/168463/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2214",
+        "name": "Spinach, boiled, drained",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 23,
+          "protein": 2.97,
+          "carbs": 3.75,
+          "fat": 0.26,
+          "fiber": 2.4,
+          "sugar": 0.43
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2214",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:19.634Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 4,
+      "sugar": 5
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "tomato": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-517",
+        "name": "Tomatoes, standard, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "14",
+          "protein": "0.5",
+          "fat": "0.1",
+          "carbs": "3.0",
+          "sugar": "3.0",
+          "fiber": "1.0"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 2730,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F009193",
+        "name": "Tomato, common, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 73,
+          "protein": 0.6,
+          "fat": 0,
+          "carbs": 3,
+          "sugar": 2.5,
+          "fiber": 1.1
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1571,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1213",
+        "name": "Tomato, red, medium to large size, fresh, ripe, raw, all year round",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 51,
+          "protein": 0.38,
+          "fat": 0.16,
+          "carbs": 2.27,
+          "sugar": 1.85,
+          "fiber": 1.4
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2884,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "170457",
+        "name": "Tomatoes, red, ripe, raw, year round average",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 18,
+          "protein": 0.88,
+          "carbs": 3.89,
+          "fat": 0.2,
+          "fiber": 1.2,
+          "sugar": 2.63
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2460",
+        "name": "Tomato, red, ripe, raw, year round average",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 18,
+          "protein": 0.88,
+          "carbs": 3.89,
+          "fat": 0.2,
+          "fiber": 1.21,
+          "sugar": 2.63
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2460",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:19.967Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "cucumber": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-523",
+        "name": "Cucumber, raw, flesh and skin",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "14",
+          "protein": "1.0",
+          "fat": "0.6",
+          "carbs": "1.2",
+          "sugar": "1.2",
+          "fiber": "0.7"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 907,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F003320",
+        "name": "Cucumber, common, unpeeled, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 50,
+          "protein": 0.8,
+          "fat": 0.1,
+          "carbs": 1.2,
+          "sugar": 1.2,
+          "fiber": 1.4
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1444,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1052",
+        "name": "Cucumber, telegraph, raw, unpeeled",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 45,
+          "protein": 0.75,
+          "fat": 0,
+          "carbs": 1.9,
+          "sugar": 1.8,
+          "fiber": 0.8
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2640,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "168409",
+        "name": "Cucumber, with peel, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 15,
+          "protein": 0.65,
+          "carbs": 3.63,
+          "fat": 0.11,
+          "fiber": 0.5,
+          "sugar": 1.67
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2363",
+        "name": "Cucumber, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 16,
+          "protein": 0.65,
+          "carbs": 3.63,
+          "fat": 0.11,
+          "fiber": 0.73,
+          "sugar": 1.67
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2363",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:20.311Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "onion": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-499",
+        "name": "Onions, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "35",
+          "protein": "1.0",
+          "fat": "0.1",
+          "carbs": "8.0",
+          "sugar": "6.2",
+          "fiber": "2.2"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1820,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F006225",
+        "name": "Onion, mature, brown skinned, peeled, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 136,
+          "protein": 1.3,
+          "fat": 0,
+          "carbs": 5.8,
+          "sugar": 5.8,
+          "fiber": 2.3
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1477,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1130",
+        "name": "Onion, brown, flesh, fresh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 115,
+          "protein": 1.44,
+          "fat": 0.1,
+          "carbs": 5.12,
+          "sugar": 5.1,
+          "fiber": 1.8
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2708,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "170000",
+        "name": "Onions, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 40,
+          "protein": 1.1,
+          "carbs": 9.34,
+          "fat": 0.1,
+          "fiber": 1.7,
+          "sugar": 4.24
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2401",
+        "name": "Onion, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 40,
+          "protein": 1.1,
+          "carbs": 9.34,
+          "fat": 0.1,
+          "fiber": 1.7,
+          "sugar": 4.24
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2401",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:20.650Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "cauliflower": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-512",
+        "name": "Cauliflower, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "30",
+          "protein": "2.5",
+          "fat": "0.4",
+          "carbs": "4.4",
+          "sugar": "2.9",
+          "fiber": "1.8"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 574,
+        "derivation": "DH, Nutrient analysis of fruit and vegetables, 2013",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F002378",
+        "name": "Cauliflower, fresh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 102,
+          "protein": 1.9,
+          "fat": 0.2,
+          "carbs": 3.3,
+          "sugar": 2.8,
+          "fiber": 1.2
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1422,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X1128",
+        "name": "Cauliflower, fresh, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 62,
+          "protein": 0.81,
+          "fat": 0.4,
+          "carbs": 1.94,
+          "sugar": 1.8,
+          "fiber": 2.2
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2617,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "169986",
+        "name": "Cauliflower, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 25,
+          "protein": 1.92,
+          "carbs": 4.97,
+          "fat": 0.28,
+          "fiber": 2,
+          "sugar": 1.91
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/169986/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "2385",
+        "name": "Cauliflower, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 25,
+          "protein": 1.92,
+          "carbs": 4.97,
+          "fat": 0.28,
+          "fiber": 1.75,
+          "sugar": 1.91
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=2385",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:49:20.983Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  },
+  "egg-raw": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "12-937",
+        "name": "Eggs, chicken, whole, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "131",
+          "protein": "12.6",
+          "fat": "9.0",
+          "carbs": "Tr",
+          "sugar": "Tr",
+          "fiber": "0.0"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1096,
+        "derivation": "DH, Nutrient analysis of eggs, 2012",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F003729",
+        "name": "Egg, chicken, whole, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 533,
+          "protein": 12.6,
+          "fat": 8.5,
+          "carbs": 0.3,
+          "sugar": 0.3,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 581,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "G1016",
+        "name": "Egg, chicken, whole, raw, fresh",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 548,
+          "protein": 12.9,
+          "fat": 8.77,
+          "carbs": 0.3,
+          "sugar": 0.3,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1057,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "171287",
+        "name": "Egg, whole, raw, fresh",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 143,
+          "protein": 12.6,
+          "carbs": 0.72,
+          "fat": 9.51,
+          "fiber": 0,
+          "sugar": 0.37
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "125",
+        "name": "Egg, chicken, whole, fresh or frozen, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 145,
+          "protein": 11.7995,
+          "carbs": 0.9812,
+          "fat": 10.012,
+          "fiber": 0,
+          "sugar": 0.77
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=125",
+        "nutrientProvenance": {
+          "calories": 2,
+          "protein": 7,
+          "carbs": 2,
+          "fat": 7,
+          "fiber": 12,
+          "sugar": 5
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:57:18.589Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 4,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 4
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "egg-boiled": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "12-940",
+        "name": "Eggs, chicken, whole, boiled",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "143",
+          "protein": "14.1",
+          "fat": "9.6",
+          "carbs": "Tr",
+          "sugar": "Tr",
+          "fiber": "0.0"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1091,
+        "derivation": "DH, Nutrient analysis of eggs, 2012",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F003721",
+        "name": "Egg, chicken, whole, hard-boiled",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 569,
+          "protein": 12.4,
+          "fat": 9.4,
+          "carbs": 0.7,
+          "sugar": 0.3,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 583,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "G1021",
+        "name": "Egg, chicken, whole, boiled",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 546,
+          "protein": 14.6,
+          "fat": 7.9,
+          "carbs": 0.3,
+          "sugar": 0.3,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1046,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "173424",
+        "name": "Egg, whole, cooked, hard-boiled",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 155,
+          "protein": 12.6,
+          "carbs": 1.12,
+          "fat": 10.6,
+          "fiber": 0,
+          "sugar": 1.12
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/173424/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "130",
+        "name": "Egg, chicken, whole, cooked, boiled in shell, hard-cooked",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 141,
+          "protein": 11.8,
+          "carbs": 1.85,
+          "fat": 10.012,
+          "fiber": 0,
+          "sugar": 0.77
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=130",
+        "nutrientProvenance": {
+          "calories": 102,
+          "protein": 102,
+          "carbs": 102,
+          "fat": 102,
+          "fiber": 102,
+          "sugar": 102
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:57:18.910Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 4,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 4
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "egg-poached": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "12-943",
+        "name": "Eggs, chicken, whole, poached",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "149",
+          "protein": "13.3",
+          "fat": "10.6",
+          "carbs": "Tr",
+          "sugar": "Tr",
+          "fiber": "0.0"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1095,
+        "derivation": "DH, Nutrient analysis of eggs, 2012",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F003725",
+        "name": "Egg, chicken, whole, poached",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 555,
+          "protein": 13.1,
+          "fat": 8.8,
+          "carbs": 0.3,
+          "sugar": 0.3,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 582,
+        "derivation": "Recipe",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "G1022",
+        "name": "Egg, chicken, whole, poached",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 571,
+          "protein": 13.7,
+          "fat": 9,
+          "carbs": 0.3,
+          "sugar": 0.3,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1051,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "172186",
+        "name": "Egg, whole, cooked, poached",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 143,
+          "protein": 12.5,
+          "carbs": 0.71,
+          "fat": 9.47,
+          "fiber": 0,
+          "sugar": 0.37
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/172186/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "132",
+        "name": "Egg, chicken, whole, cooked, poached",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 145,
+          "protein": 11.8,
+          "carbs": 0.981,
+          "fat": 10.012,
+          "fiber": 0,
+          "sugar": 0.77
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=132",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 102,
+          "carbs": 102,
+          "fat": 102,
+          "fiber": 12,
+          "sugar": 102
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:57:19.239Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 4,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 4
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "egg-white": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "12-938",
+        "name": "Eggs, chicken, white, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "43",
+          "protein": "10.8",
+          "fat": "Tr",
+          "carbs": "Tr",
+          "sugar": "Tr",
+          "fiber": "0.0"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1090,
+        "derivation": "DH, Nutrient analysis of eggs, 2012",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F003706",
+        "name": "Egg, chicken, white (albumen), raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 196,
+          "protein": 11.2,
+          "fat": 0,
+          "carbs": 0.4,
+          "sugar": 0.4,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 589,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "G1025",
+        "name": "Egg, chicken, white, raw, fresh",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 213,
+          "protein": 12.3,
+          "fat": 0,
+          "carbs": 0.2,
+          "sugar": 0.2,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1041,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "172183",
+        "name": "Egg, white, raw, fresh",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 52,
+          "protein": 10.9,
+          "carbs": 0.73,
+          "fat": 0.17,
+          "fiber": 0,
+          "sugar": 0.71
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/172183/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "126",
+        "name": "Egg, chicken, white, fresh or frozen, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 48,
+          "protein": 9.99,
+          "carbs": 1.182,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 0.71
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=126",
+        "nutrientProvenance": {
+          "calories": 2,
+          "protein": 7,
+          "carbs": 2,
+          "fat": 7,
+          "fiber": 12,
+          "sugar": 5
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:57:19.802Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 4,
+      "fat": 4,
+      "fiber": 5,
+      "sugar": 4
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "egg-yolk": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "12-939",
+        "name": "Eggs, chicken, yolk, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "347",
+          "protein": "16.4",
+          "fat": "31.3",
+          "carbs": "Tr",
+          "sugar": "Tr",
+          "fiber": "0.0"
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 1099,
+        "derivation": "DH, Nutrient analysis of eggs, 2012",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F003737",
+        "name": "Egg, chicken, yolk, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 1311,
+          "protein": 15.6,
+          "fat": 28.2,
+          "carbs": 0.2,
+          "sugar": 0.2,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 587,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "G1017",
+        "name": "Egg, chicken, yolk, raw, fresh",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 1360,
+          "protein": 16,
+          "fat": 29.3,
+          "carbs": 0.2,
+          "sugar": 0.2,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1075,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "172184",
+        "name": "Egg, yolk, raw, fresh",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 322,
+          "protein": 15.9,
+          "carbs": 3.59,
+          "fat": 26.5,
+          "fiber": 0,
+          "sugar": 0.56
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/172184/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "127",
+        "name": "Egg, chicken, yolk, fresh or frozen, raw",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 366,
+          "protein": 15.896,
+          "carbs": 0.5266,
+          "fat": 32.6787,
+          "fiber": 0,
+          "sugar": 0.56
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=127",
+        "nutrientProvenance": {
+          "calories": 2,
+          "protein": 7,
+          "carbs": 2,
+          "fat": 7,
+          "fiber": 12,
+          "sugar": 5
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:57:20.188Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 4,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 4
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "chicken-bone-roast": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "18-334",
+        "name": "Chicken, drumsticks, roasted, meat only",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": "152",
+          "protein": "26.6",
+          "fat": "5.1",
+          "carbs": "0.0",
+          "sugar": "0.0",
+          "fiber": null
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 694,
+        "derivation": "LGC, Nutrient analysis of chicken and turkey, 1994-1995",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F002645",
+        "name": "Chicken, drumstick, lean flesh, baked, no added fat",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 830,
+          "protein": 29.9,
+          "fat": 8.5,
+          "carbs": 0.4,
+          "sugar": 0.4,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 1032,
+        "derivation": "Analysed",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "M10048",
+        "name": "Chicken, drumstick, flesh, lean, baked or roasted, no salt or fat added",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 763,
+          "protein": 28.8,
+          "fat": 7.39,
+          "carbs": 0,
+          "sugar": 0,
+          "fiber": 0
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 1738,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "172376",
+        "name": "Chicken, broilers or fryers, dark meat, drumstick, meat only, cooked, roasted",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 155,
+          "protein": 24.2,
+          "carbs": 0,
+          "fat": 5.7,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/172376/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "848",
+        "name": "Chicken, broiler, drumstick, meat, roasted",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 155,
+          "protein": 24.24,
+          "carbs": 0,
+          "fat": 5.7,
+          "fiber": 0,
+          "sugar": 0
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=848",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0,
+          "sugar": 12
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:59:01.645Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 4,
+      "sugar": 5
+    },
+    "status": "incomplete",
+    "publishedSource": null
+  },
+  "chickpeas-cooked": {
+    "records": [
+      {
+        "source": "uk-cofid",
+        "recordId": "13-662",
+        "name": "Beans, chick peas, Kabuli, whole, dried, boiled in unsalted water",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 129,
+          "protein": 8.4,
+          "fat": 3,
+          "carbs": 18.3,
+          "sugar": 0.7,
+          "fiber": 10.6
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+        "sheet": "1.3 Proximates",
+        "row": 139,
+        "derivation": "PHE, Nutrient analysis of fresh and processed fruit and vegetables with respect to fibre, 2017",
+        "accessedAt": "2026-11-26T19:36:50.962Z"
+      },
+      {
+        "source": "au-afcd",
+        "recordId": "F002882",
+        "name": "Chickpea, dried, boiled, drained",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 499,
+          "protein": 7.2,
+          "fat": 2,
+          "carbs": 14,
+          "sugar": 0.8,
+          "fiber": 7.6
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
+        "sheet": "All solids & liquids per 100 g",
+        "row": 755,
+        "derivation": "Recipe",
+        "accessedAt": "2026-11-26T19:36:54.639Z"
+      },
+      {
+        "source": "nz-concise",
+        "recordId": "X76",
+        "name": "Chickpea, cooked",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 418,
+          "protein": 5.31,
+          "fat": 4.5,
+          "carbs": 9.5,
+          "sugar": 1.4,
+          "fiber": 7.6
+        },
+        "energyUnit": "kJ",
+        "carbohydrateDefinition": "Available carbohydrate; not equivalent to USDA total carbohydrate",
+        "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.xlsx",
+        "sheet": "Concisen Tables 14th Edition wi",
+        "row": 2628,
+        "derivation": null,
+        "accessedAt": "2026-11-26T19:37:55.071Z"
+      },
+      {
+        "source": "usda-sr",
+        "recordId": "173757",
+        "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 164,
+          "protein": 8.86,
+          "carbs": 27.4,
+          "fat": 2.59,
+          "fiber": 7.6,
+          "sugar": 4.8
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate by difference",
+        "url": "https://fdc.nal.usda.gov/food-details/173757/nutrients",
+        "accessedAt": "2026-11-26T19:40:05.271Z"
+      },
+      {
+        "source": "ca-cnf",
+        "recordId": "3390",
+        "name": "Chickpeas (garbanzo beans, bengal gram), boiled",
+        "basis": 100,
+        "unit": "g",
+        "nutrients": {
+          "calories": 164,
+          "protein": 8.86,
+          "carbs": 27.42,
+          "fat": 2.59,
+          "fiber": 4.56,
+          "sugar": 4.8
+        },
+        "url": "https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=3390",
+        "nutrientProvenance": {
+          "calories": 0,
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 3,
+          "sugar": 0
+        },
+        "energyUnit": "kcal",
+        "carbohydrateDefinition": "Total carbohydrate; CNF may incorporate USDA values",
+        "accessedAt": "2026-11-26T19:59:02.020Z"
+      }
+    ],
+    "numericCoverage": {
+      "calories": 5,
+      "protein": 5,
+      "carbs": 5,
+      "fat": 5,
+      "fiber": 5,
+      "sugar": 5
+    },
+    "status": "reviewed",
+    "publishedSource": "usda-sr"
+  }
+}

@@ -1,4 +1,5 @@
 import { foodSchema, type Food } from '../../domain'
+import { publishedFoodProfile } from './evidence'
 
 type StarterRow = [
   key: string,
@@ -267,6 +268,7 @@ export const starterFoods: Food[] = rows.map(
   ([key, name, category, preparation, calories, protein, carbs, fat, fiber, sugar]) => {
     const boneIn = name.includes('bone-in')
     const egg = category === 'Egg'
+    const reviewed = publishedFoodProfile(key)
     return foodSchema.parse({
       id: `starter-food-v1-${key}`,
       ownerId: 'starter',
@@ -284,10 +286,11 @@ export const starterFoods: Food[] = rows.map(
             : '50 g portion'
         : '100 g edible portion',
       servingSize: egg ? (key === 'egg-white' ? 33 : key === 'egg-yolk' ? 17 : 50) : 100,
-      nutrients: { calories, protein, carbs, fat, fiber, sugar },
+      nutrients: reviewed?.nutrients ?? { calories, protein, carbs, fat, fiber, sugar },
       favorite: false,
       archived: false,
       source:
+        reviewed?.source ??
         'Approximate generic reference values. Reference resource: USDA FoodData Central (https://fdc.nal.usda.gov/). Not a certified or laboratory-verified dataset.',
       notes: [
         'Per 100 g edible portion in the stated preparation. Weigh raw and cooked portions separately; no automatic cooking-yield conversion.',

@@ -21,6 +21,8 @@ const Library = lazy(() => import('../features/library'))
 
 const FoodDirectory = lazy(() => import('../features/library/FoodDirectory'))
 
+const ExerciseDirectory = lazy(() => import('../features/library/ExerciseDirectory'))
+
 const Progress = lazy(() => import('../features/progress'))
 
 const Settings = lazy(() => import('../features/settings'))
@@ -113,7 +115,7 @@ export function Workspace() {
             Fitness&amp;Fuel
           </Link>
           <div className="topbar-actions">
-            {!['/library', '/settings', '/food-directory'].includes(location.pathname) && (
+            {!['/library', '/settings', '/food-directory', '/exercise-directory'].includes(location.pathname) && (
               <DatePicker date={date} onChange={setDate} />
             )}
             <div className="header-tools">
@@ -171,6 +173,7 @@ export function Workspace() {
               <Route path="/workouts" element={<Workouts data={data} date={date} />} />
               <Route path="/library" element={<Library data={data} />} />
               <Route path="/food-directory" element={<FoodDirectory data={data} />} />
+              <Route path="/exercise-directory" element={<ExerciseDirectory data={data} />} />
               <Route path="/progress" element={<Progress data={data} date={date} />} />
               <Route path="/settings" element={<Settings data={data} />} />
               <Route

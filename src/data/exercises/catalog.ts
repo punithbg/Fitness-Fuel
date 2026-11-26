@@ -1,0 +1,3063 @@
+import { referenceExerciseSchema, type ReferenceExercise } from './model'
+
+type Variant = Pick<ReferenceExercise, 'name' | 'equipment' | 'position' | 'setup'> &
+  Partial<ReferenceExercise>
+type Profile = Pick<
+  ReferenceExercise,
+  | 'primaryMuscle'
+  | 'secondaryMuscles'
+  | 'movementPattern'
+  | 'force'
+  | 'mechanics'
+  | 'instructions'
+  | 'cues'
+  | 'mistakes'
+  | 'safety'
+> &
+  Partial<Pick<ReferenceExercise, 'primaryTargets'>>
+
+const targets: Record<ReferenceExercise['primaryMuscle'], string[]> = {
+  Chest: ['Pectoralis major'],
+  Back: ['Latissimus dorsi'],
+  Shoulders: ['Anterior deltoid'],
+  Biceps: ['Biceps brachii', 'Brachialis'],
+  Triceps: ['Triceps brachii'],
+  Forearms: ['Forearm flexors'],
+  Quadriceps: ['Quadriceps femoris'],
+  Hamstrings: ['Hamstrings'],
+  Glutes: ['Gluteus maximus'],
+  Calves: ['Gastrocnemius', 'Soleus'],
+  Abdominals: ['Rectus abdominis'],
+  Obliques: ['Internal obliques', 'External obliques'],
+  'Lower back': ['Erector spinae'],
+  'Full body': ['Multiple muscle groups'],
+  'Cardio and conditioning': ['Cardiorespiratory system'],
+  Adductors: ['Hip adductors'],
+  'Hip flexors': ['Iliopsoas', 'Rectus femoris'],
+}
+
+function variant(
+  name: string,
+  equipment: ReferenceExercise['equipment'][number],
+  position: string,
+  setup: string,
+  extra: Partial<ReferenceExercise> = {},
+): Variant {
+  return { name, equipment: [equipment], position, setup, ...extra }
+}
+
+function family(profile: Profile, variants: Variant[]): ReferenceExercise[] {
+  return variants.map((entry) =>
+    referenceExerciseSchema.parse({
+      difficulty: 'Intermediate',
+      angle: null,
+      grip: null,
+      laterality: 'Bilateral',
+      ...profile,
+      ...entry,
+      primaryTargets:
+        entry.primaryTargets ??
+        profile.primaryTargets ??
+        targets[entry.primaryMuscle ?? profile.primaryMuscle],
+      id: entry.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/-$/, ''),
+      variations: entry.variations ?? [
+        entry.position,
+        ...(entry.angle ? [entry.angle] : []),
+        ...(entry.grip ? [entry.grip] : []),
+      ],
+      instructions: [entry.setup, ...(entry.instructions ?? profile.instructions)],
+      safety: [...(entry.safety ?? profile.safety), ...equipmentSafety(entry.equipment)],
+    }),
+  )
+}
+
+function equipmentSafety(equipment: ReferenceExercise['equipment']): string[] {
+  if (equipment.includes('Resistance Bands'))
+    return ['Inspect the band and anchor before use; keep your face out of the recoil path.']
+  if (equipment.includes('Cable Machine'))
+    return ['Check the pin, attachment and cable travel before loading.']
+  if (
+    equipment.some((value) =>
+      ['Selectorized Machine', 'Plate-Loaded Machine', 'Smith Machine'].includes(value),
+    )
+  )
+    return ['Adjust the machine to your body and check its stops and locks before the set.']
+  if (equipment.includes('Suspension Trainer'))
+    return ['Use a rated anchor and check strap length and clearance before loading.']
+  return []
+}
+
+const bench: Profile = {
+  primaryMuscle: 'Chest',
+  secondaryMuscles: ['Shoulders', 'Triceps'],
+  movementPattern: 'Horizontal pressing',
+  force: 'Push',
+  mechanics: 'Compound',
+  instructions: [
+    'Lower the load toward the chest with wrists stacked above the forearms.',
+    'Press back along the same path without bouncing or losing upper-back support.',
+  ],
+  cues: [
+    'Keep feet supported and shoulder blades stable against the bench.',
+    'Use a comfortable elbow angle and a controlled lowering phase.',
+  ],
+  mistakes: ['Flaring elbows excessively, bouncing at the bottom, or lifting the hips.'],
+  safety: [
+    'Use rack safeties or a competent spotter for barbell work; leave room to rack the load.',
+    'Stop if pressing causes shoulder pain; do not force depth.',
+  ],
+}
+const fly: Profile = {
+  primaryMuscle: 'Chest',
+  secondaryMuscles: ['Shoulders'],
+  movementPattern: 'Shoulder adduction',
+  force: 'Push',
+  mechanics: 'Isolation',
+  instructions: [
+    'Open the arms with softly bent elbows until you reach a comfortable chest stretch.',
+    'Bring the arms together in a wide arc, keeping the elbow bend nearly constant.',
+  ],
+  cues: ['Keep ribs controlled and shoulders away from the ears.'],
+  mistakes: [
+    'Turning the fly into a press, using momentum, or lowering beyond shoulder tolerance.',
+  ],
+  safety: ['Start light and avoid a deep loaded stretch if the shoulder feels unstable.'],
+}
+const row: Profile = {
+  primaryTargets: ['Latissimus dorsi', 'Rhomboids', 'Middle trapezius'],
+  primaryMuscle: 'Back',
+  secondaryMuscles: ['Biceps', 'Forearms', 'Shoulders'],
+  movementPattern: 'Horizontal pulling',
+  force: 'Pull',
+  mechanics: 'Compound',
+  instructions: [
+    'Pull the load toward the ribs by driving the elbows back.',
+    'Let the shoulder blades move forward under control as the arms extend.',
+  ],
+  cues: [
+    'Keep the torso stable and wrists aligned.',
+    'Pull without shrugging the shoulders toward the ears.',
+  ],
+  mistakes: ['Jerking the torso, bending the wrists, or shortening the return.'],
+  safety: [
+    'Use a load that allows a stable back; choose chest support if unsupported rows irritate the lower back.',
+  ],
+}
+const pulldown: Profile = {
+  primaryMuscle: 'Back',
+  secondaryMuscles: ['Biceps', 'Forearms'],
+  movementPattern: 'Vertical pulling',
+  force: 'Pull',
+  mechanics: 'Compound',
+  instructions: [
+    'Draw the elbows down toward the sides while keeping the torso controlled.',
+    'Return to an overhead reach without letting the weight pull you out of position.',
+  ],
+  cues: ['Keep the neck neutral and pull in front of the head.'],
+  mistakes: ['Pulling behind the neck, swinging backward, or yanking the handle.'],
+  safety: ['Use a pain-free overhead range and secure any thigh restraint.'],
+}
+const pullup: Profile = {
+  ...pulldown,
+  instructions: [
+    'From a controlled hang, pull the body upward by driving the elbows toward the ribs.',
+    'Lower under control to a comfortable overhead reach.',
+  ],
+  cues: ['Keep legs quiet and avoid craning the neck over the bar.'],
+  mistakes: ['Kipping unintentionally, dropping into the bottom, or using neck reach to finish.'],
+  safety: ['Check bar security and use a stable step to mount; do not jump down from height.'],
+}
+const shoulderPress: Profile = {
+  primaryMuscle: 'Shoulders',
+  secondaryMuscles: ['Triceps'],
+  movementPattern: 'Vertical pressing',
+  force: 'Push',
+  mechanics: 'Compound',
+  instructions: [
+    'Press the load overhead while allowing the shoulder blades to rotate upward.',
+    'Lower to a comfortable starting height with wrists above the elbows.',
+  ],
+  cues: ['Keep the ribs over the pelvis and avoid excessive backward lean.'],
+  mistakes: ['Arching the lower back to finish, bouncing, or pressing through shoulder pain.'],
+  safety: [
+    'Check overhead clearance and use a manageable load; use rack safeties for barbell work.',
+  ],
+}
+const lateralRaise: Profile = {
+  primaryTargets: ['Lateral deltoid'],
+  primaryMuscle: 'Shoulders',
+  secondaryMuscles: [],
+  movementPattern: 'Shoulder abduction',
+  force: 'Push',
+  mechanics: 'Isolation',
+  instructions: [
+    'Raise the arms out and slightly forward with a small bend in the elbows.',
+    'Lower under control after reaching a comfortable height around shoulder level.',
+  ],
+  cues: ['Lead with the elbows and keep the neck relaxed.'],
+  mistakes: ['Shrugging or swinging the torso to lift the load.'],
+  safety: ['Use light resistance and do not force the arm through a painful arc.'],
+}
+const rearFly: Profile = {
+  primaryTargets: ['Posterior deltoid'],
+  primaryMuscle: 'Shoulders',
+  secondaryMuscles: ['Back'],
+  movementPattern: 'Horizontal pulling',
+  force: 'Pull',
+  mechanics: 'Isolation',
+  instructions: [
+    'Move the arms apart in a wide arc with elbows softly bent.',
+    'Return the arms forward under control without changing torso position.',
+  ],
+  cues: ['Keep the neck long and move through the shoulders rather than the lower back.'],
+  mistakes: ['Turning the movement into a row or using torso momentum.'],
+  safety: ['Start light and use chest support if holding a hinge causes back discomfort.'],
+}
+const pullover: Profile = {
+  primaryMuscle: 'Back',
+  secondaryMuscles: ['Chest', 'Triceps'],
+  movementPattern: 'Vertical pulling',
+  force: 'Pull',
+  mechanics: 'Isolation',
+  instructions: [
+    'Move the upper arms from an overhead reach toward the torso while keeping elbows softly bent.',
+    'Return slowly to a comfortable overhead stretch without flaring the ribs.',
+  ],
+  cues: ['Move at the shoulders, not by repeatedly bending the elbows.'],
+  mistakes: ['Arching the back or forcing a deep shoulder stretch.'],
+  safety: [
+    'Keep the load controlled around the head; reduce range if shoulders are uncomfortable.',
+  ],
+}
+
+const upperBody = [
+  ...family(bench, [
+    variant(
+      'Barbell Flat Bench Press',
+      'Barbell',
+      'Lying',
+      'Lie on a flat bench inside a rack with feet supported and safeties set.',
+      {
+        angle: 'Flat',
+        grip: 'Overhand Grip',
+        difficulty: 'Beginner',
+        demonstration: {
+          sourceId: 'Barbell_Bench_Press_-_Medium_Grip',
+          sourceName: 'Barbell Bench Press - Medium Grip',
+        },
+      },
+    ),
+    variant(
+      'Barbell Incline Bench Press',
+      'Barbell',
+      'Lying',
+      'Set the bench to a moderate incline, roughly 30 degrees, inside a rack.',
+      { angle: 'Incline', grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Barbell Decline Bench Press',
+      'Barbell',
+      'Lying',
+      'Secure the legs on a shallow decline bench and arrange a spotter.',
+      { angle: 'Decline', grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Dumbbell Flat Bench Press',
+      'Dumbbell',
+      'Lying',
+      'Lie on a flat bench with one dumbbell above each side of the chest.',
+      { angle: 'Flat', grip: 'Overhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Dumbbell Incline Bench Press',
+      'Dumbbell',
+      'Lying',
+      'Support the back on a moderately inclined bench with dumbbells at chest height.',
+      { angle: 'Incline', grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Dumbbell Decline Bench Press',
+      'Dumbbell',
+      'Lying',
+      'Secure the legs on a shallow decline bench and use assistance positioning the dumbbells.',
+      { angle: 'Decline', grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Smith Machine Flat Bench Press',
+      'Smith Machine',
+      'Lying',
+      'Center a flat bench under the bar so its track aligns comfortably with the chest; set stops.',
+      { angle: 'Flat', grip: 'Overhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Smith Machine Incline Bench Press',
+      'Smith Machine',
+      'Lying',
+      'Position an incline bench under the bar and check the empty-bar path before loading.',
+      { angle: 'Incline', grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Smith Machine Decline Bench Press',
+      'Smith Machine',
+      'Lying',
+      'Secure a decline bench under the bar, check chest alignment and set stops.',
+      { angle: 'Decline', grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Selectorized Machine Chest Press',
+      'Selectorized Machine',
+      'Seated',
+      'Adjust the seat so the handles sit at mid-chest; select the weight pin.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Plate-Loaded Machine Chest Press',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Adjust the seat for mid-chest handles and load both sides evenly.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Incline Selectorized Machine Chest Press',
+      'Selectorized Machine',
+      'Seated',
+      'Use a dedicated incline chest press with the handles near the upper chest.',
+      { angle: 'Incline', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Incline Plate-Loaded Machine Chest Press',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Use a plate-loaded incline press and align the handles with the upper chest.',
+      { angle: 'Incline', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Decline Selectorized Machine Chest Press',
+      'Selectorized Machine',
+      'Seated',
+      'Use a dedicated decline chest press; adjust the seat to the machine instructions.',
+      { angle: 'Decline', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Decline Plate-Loaded Machine Chest Press',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Use a dedicated plate-loaded decline press with back and feet supported.',
+      { angle: 'Decline', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Dumbbell Neutral-Grip Bench Press',
+      'Dumbbell',
+      'Lying',
+      'Lie on a flat bench with palms facing each other throughout the press.',
+      { angle: 'Flat', grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Single-Arm Dumbbell Bench Press',
+      'Dumbbell',
+      'Lying',
+      'Lie on a flat bench with one dumbbell; keep both hips on the bench.',
+      {
+        angle: 'Flat',
+        grip: 'Neutral Grip',
+        laterality: 'Unilateral',
+        secondaryMuscles: ['Shoulders', 'Triceps', 'Obliques'],
+      },
+    ),
+    variant(
+      'Dumbbell Floor Press',
+      'Dumbbell',
+      'Lying',
+      'Lie on the floor with knees bent; lower until the upper arms gently meet the floor.',
+      { grip: 'Neutral Grip', variations: ['Floor press'] },
+    ),
+    variant(
+      'Barbell Paused Bench Press',
+      'Barbell',
+      'Lying',
+      'Use a flat bench and rack safeties; pause the bar on the chest without relaxing before each press.',
+      { angle: 'Flat', grip: 'Overhand Grip', variations: ['Paused', 'Flat'] },
+    ),
+  ]),
+  ...family(
+    {
+      ...bench,
+      instructions: [
+        'Press the handles forward from chest height without twisting or leaning.',
+        'Return until elbows are comfortably behind the torso with resistance controlled.',
+      ],
+      cues: ['Brace the trunk and keep the shoulders down.'],
+      mistakes: ['Leaning forward to move the weight or twisting the pelvis.'],
+      safety: ['Choose a stance and load that keep you stable against the backward pull.'],
+    },
+    [
+      variant(
+        'Cable Chest Press',
+        'Cable Machine',
+        'Standing',
+        'Set both pulleys around chest height and take a staggered stance.',
+        { grip: 'Neutral Grip' },
+      ),
+      variant(
+        'Single-Arm Cable Chest Press',
+        'Cable Machine',
+        'Standing',
+        'Set one pulley at chest height; brace in a staggered stance with one handle.',
+        {
+          laterality: 'Unilateral',
+          grip: 'Neutral Grip',
+          secondaryMuscles: ['Shoulders', 'Triceps', 'Obliques'],
+        },
+      ),
+      variant(
+        'Resistance Band Chest Press',
+        'Resistance Bands',
+        'Standing',
+        'Anchor a band behind you at chest height and take a stable split stance.',
+        { grip: 'Neutral Grip', difficulty: 'Beginner' },
+      ),
+    ],
+  ),
+  ...family(fly, [
+    variant(
+      'Flat Dumbbell Fly',
+      'Dumbbell',
+      'Lying',
+      'Lie on a flat bench with dumbbells held over the chest, palms facing.',
+      { angle: 'Flat', grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Incline Dumbbell Fly',
+      'Dumbbell',
+      'Lying',
+      'Use a moderately inclined bench and begin with dumbbells over the upper chest.',
+      { angle: 'Incline', grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Decline Dumbbell Fly',
+      'Dumbbell',
+      'Lying',
+      'Secure the legs on a shallow decline bench and position light dumbbells over the chest.',
+      { angle: 'Decline', grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Pec Deck Fly',
+      'Selectorized Machine',
+      'Seated',
+      'Adjust the seat so the elbows or handles are around chest height; support the back.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Standing Cable Chest Fly',
+      'Cable Machine',
+      'Standing',
+      'Set dual pulleys around chest height and stand between them in a stable split stance.',
+      { grip: 'Neutral Grip', variations: ['Cable chest fly', 'Standing cable fly'] },
+    ),
+    variant(
+      'High-to-Low Cable Fly',
+      'Cable Machine',
+      'Standing',
+      'Set both pulleys above shoulder height; bring the handles down and inward toward the lower chest.',
+      { grip: 'Neutral Grip', variations: ['High-to-low'] },
+    ),
+    variant(
+      'Low-to-High Cable Fly',
+      'Cable Machine',
+      'Standing',
+      'Set pulleys low; bring handles upward and inward toward upper-chest height.',
+      { grip: 'Neutral Grip', variations: ['Low-to-high'] },
+    ),
+    variant(
+      'Single-Arm Cable Fly',
+      'Cable Machine',
+      'Standing',
+      'Set one pulley around chest height and move one arm across the chest without rotating the torso.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Flat Bench Cable Fly',
+      'Cable Machine',
+      'Lying',
+      'Place a flat bench between low pulleys with handles above the chest.',
+      { angle: 'Flat', grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Suspension Trainer Chest Fly',
+      'Suspension Trainer',
+      'Standing',
+      'Face away from a high anchor and lean into the straps; begin with a shallow body angle.',
+      { grip: 'Neutral Grip', difficulty: 'Advanced' },
+    ),
+  ]),
+  ...family(
+    {
+      ...bench,
+      instructions: [
+        'Bend the elbows to lower the chest between the hands while keeping the trunk rigid.',
+        'Press the support away to return to the starting plank.',
+      ],
+      cues: ['Keep head, ribs and pelvis aligned.'],
+      mistakes: ['Sagging the hips, flaring elbows widely, or shortening the range.'],
+      safety: [
+        'Use secure supports and reduce the body angle if you cannot maintain a stable plank.',
+      ],
+    },
+    [
+      variant(
+        'Push-Ups',
+        'Bodyweight',
+        'Prone',
+        'Place hands just wider than shoulders and extend the legs into a high plank.',
+        { difficulty: 'Beginner', variations: ['Standard push-up'] },
+      ),
+      variant(
+        'Incline Push-Ups',
+        'Bodyweight',
+        'Prone',
+        'Place hands on a stable raised bench with feet on the floor.',
+        { angle: 'Incline', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Decline Push-Ups',
+        'Bodyweight',
+        'Prone',
+        'Place feet on a stable low bench and hands on the floor.',
+        { angle: 'Decline' },
+      ),
+      variant(
+        'Weighted Push-Ups',
+        'Bodyweight',
+        'Prone',
+        'Use a securely fitted weighted vest and assume a high plank.',
+        { difficulty: 'Advanced', variations: ['Weighted vest'] },
+      ),
+      variant(
+        'Kneeling Push-Ups',
+        'Bodyweight',
+        'Kneeling',
+        'Support the body on hands and knees with a straight line from knees to head.',
+        { difficulty: 'Beginner' },
+      ),
+      variant(
+        'Suspension Trainer Push-Ups',
+        'Suspension Trainer',
+        'Prone',
+        'Set the handles low and hold a plank with hands in the handles.',
+        { grip: 'Neutral Grip', difficulty: 'Advanced' },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      ...bench,
+      movementPattern: 'Vertical pressing',
+      instructions: [
+        'Bend the elbows and lower between the bars with a slight forward torso lean.',
+        'Press down through the bars to raise the body without swinging.',
+      ],
+      cues: ['Keep shoulders controlled and forearms close to vertical.'],
+      mistakes: ['Dropping too deep, shrugging, or bouncing out of the bottom.'],
+      safety: [
+        'Use a pain-free depth and assistance if needed; deep dips place high demands on the shoulder.',
+      ],
+    },
+    [
+      variant(
+        'Chest Dips',
+        'Bodyweight',
+        'Supported upright',
+        'Hold parallel bars with feet clear and lean the torso slightly forward.',
+        { grip: 'Neutral Grip' },
+      ),
+      variant(
+        'Assisted Chest Dips',
+        'Selectorized Machine',
+        'Supported upright',
+        'Set counterweight assistance and use the knee platform as directed by the machine.',
+        { grip: 'Neutral Grip', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Weighted Chest Dips',
+        'Bodyweight',
+        'Supported upright',
+        'Secure a dip belt with added load, grip parallel bars and lean slightly forward.',
+        { grip: 'Neutral Grip', difficulty: 'Advanced' },
+      ),
+    ],
+  ),
+  ...family(pullover, [
+    variant(
+      'Dumbbell Pullover',
+      'Dumbbell',
+      'Lying',
+      'Lie lengthwise on a flat bench and hold one dumbbell securely above the chest.',
+      { angle: 'Flat', grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Cable Pullover',
+      'Cable Machine',
+      'Lying',
+      'Place a flat bench with its head near a low pulley; hold a straight bar above and behind the head.',
+      { angle: 'Flat', grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Straight-Arm Cable Pulldown',
+      'Cable Machine',
+      'Standing',
+      'Face a high pulley and hold a straight bar; pull from overhead toward the thighs.',
+      { grip: 'Overhand Grip', variations: ['Straight-arm'] },
+    ),
+    variant(
+      'Machine Pullover',
+      'Selectorized Machine',
+      'Seated',
+      'Adjust the seat and elbow pad to the machine pivot and secure the torso.',
+      { difficulty: 'Beginner' },
+    ),
+  ]),
+  ...family(row, [
+    variant(
+      'Barbell Bent-Over Row',
+      'Barbell',
+      'Bent-Over',
+      'Hinge at the hips with knees soft and hold the bar below the shoulders.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Underhand Barbell Row',
+      'Barbell',
+      'Bent-Over',
+      'Hinge at the hips and hold the bar with palms forward; pull toward the lower ribs.',
+      { grip: 'Underhand Grip' },
+    ),
+    variant(
+      'Pendlay Row',
+      'Barbell',
+      'Bent-Over',
+      'Set the torso close to horizontal and reset the bar on the floor between repetitions.',
+      { grip: 'Overhand Grip', difficulty: 'Advanced', variations: ['Dead-stop'] },
+    ),
+    variant(
+      'Single-Arm Dumbbell Row',
+      'Dumbbell',
+      'Bent-Over',
+      'Support one hand on a bench and row with the opposite hand without twisting.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Dumbbell Bent-Over Row',
+      'Dumbbell',
+      'Bent-Over',
+      'Hinge with two dumbbells below the shoulders and a stable trunk.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Chest-Supported Dumbbell Row',
+      'Dumbbell',
+      'Chest-Supported',
+      'Lie face down on an incline bench with feet stable and dumbbells hanging.',
+      { grip: 'Neutral Grip', angle: 'Incline', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Seated Cable Row',
+      'Cable Machine',
+      'Seated',
+      'Sit at a low-row station with feet supported and hold a close parallel handle.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Wide-Grip Seated Cable Row',
+      'Cable Machine',
+      'Seated',
+      'Use a wide bar on a low-row station and pull toward the upper abdomen.',
+      { grip: 'Wide Overhand Grip' },
+    ),
+    variant(
+      'Single-Arm Seated Cable Row',
+      'Cable Machine',
+      'Seated',
+      'Hold one low-pulley handle with hips square and feet supported.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Selectorized Machine Row',
+      'Selectorized Machine',
+      'Chest-Supported',
+      'Adjust the seat and chest pad so the handles align with the ribs.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Plate-Loaded Machine Row',
+      'Plate-Loaded Machine',
+      'Chest-Supported',
+      'Set the chest pad and load both sides evenly on a plate-loaded row.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'T-Bar Landmine Row',
+      'Landmine',
+      'Bent-Over',
+      'Secure the bar in a landmine and straddle it using a rated close-grip row handle.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Meadows Row',
+      'Landmine',
+      'Bent-Over',
+      'Stand side-on to a secured landmine and grip the sleeve with the outside hand; brace the free arm.',
+      { grip: 'Overhand Grip', laterality: 'Unilateral', difficulty: 'Advanced' },
+    ),
+    variant(
+      'Smith Machine Bent-Over Row',
+      'Smith Machine',
+      'Bent-Over',
+      'Set the stops below the working range and hinge so the bar tracks toward the ribs.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Inverted Row',
+      'Bodyweight',
+      'Supine suspension',
+      'Lie under a securely fixed rack bar with heels down and body straight.',
+      {
+        grip: 'Overhand Grip',
+        instructions: [
+          'Pull the chest toward the bar while maintaining a straight body.',
+          'Lower the body by extending the arms under control.',
+        ],
+      },
+    ),
+    variant(
+      'Suspension Trainer Row',
+      'Suspension Trainer',
+      'Standing',
+      'Face the anchor, lean backward into straight straps and keep the body rigid.',
+      {
+        grip: 'Neutral Grip',
+        difficulty: 'Beginner',
+        instructions: [
+          'Pull the chest toward the handles with elbows traveling beside the ribs.',
+          'Extend the arms to lower the body under control.',
+        ],
+      },
+    ),
+    variant(
+      'Resistance Band Seated Row',
+      'Resistance Bands',
+      'Seated',
+      'Sit facing a secure low anchor and hold the band with the torso upright.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+  ]),
+  ...family(pulldown, [
+    variant(
+      'Wide-Grip Lat Pulldown',
+      'Cable Machine',
+      'Seated',
+      'Set the thigh pad and grip a long bar wider than shoulders.',
+      { grip: 'Wide Overhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Close-Grip Lat Pulldown',
+      'Cable Machine',
+      'Seated',
+      'Use a close parallel handle and secure the thighs under the pad.',
+      { grip: 'Close Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Underhand Lat Pulldown',
+      'Cable Machine',
+      'Seated',
+      'Use a shoulder-width palms-up grip with thighs supported.',
+      { grip: 'Underhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Single-Arm Kneeling Lat Pulldown',
+      'Cable Machine',
+      'Kneeling',
+      'Kneel facing a high pulley and pull one handle down beside the ribs.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Plate-Loaded Lat Pulldown',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Adjust a dedicated high-pull machine and secure the thighs before pulling its handles.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Resistance Band Lat Pulldown',
+      'Resistance Bands',
+      'Kneeling',
+      'Kneel below a secure overhead band anchor with arms extended upward.',
+      { grip: 'Overhand Grip', difficulty: 'Beginner' },
+    ),
+  ]),
+  ...family(pullup, [
+    variant(
+      'Pull-Ups',
+      'Bodyweight',
+      'Hanging',
+      'Grip a fixed overhead bar just wider than shoulders with palms forward.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Chin-Ups',
+      'Bodyweight',
+      'Hanging',
+      'Grip a fixed bar at about shoulder width with palms facing you.',
+      { grip: 'Underhand Grip' },
+    ),
+    variant(
+      'Neutral-Grip Pull-Ups',
+      'Bodyweight',
+      'Hanging',
+      'Use secure parallel overhead handles with palms facing each other.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Wide-Grip Pull-Ups',
+      'Bodyweight',
+      'Hanging',
+      'Take a comfortably wide palms-forward grip without forcing shoulder range.',
+      { grip: 'Wide Overhand Grip', difficulty: 'Advanced' },
+    ),
+    variant(
+      'Assisted Pull-Ups',
+      'Selectorized Machine',
+      'Hanging',
+      'Set counterweight assistance and use the machine knee or foot support.',
+      { grip: 'Overhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Band-Assisted Pull-Ups',
+      'Resistance Bands',
+      'Hanging',
+      'Secure a band to the bar and position the knee or foot carefully in its loop.',
+      { equipment: ['Resistance Bands', 'Bodyweight'], grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Weighted Pull-Ups',
+      'Bodyweight',
+      'Hanging',
+      'Secure added weight on a rated dip belt before taking a controlled hang.',
+      { grip: 'Overhand Grip', difficulty: 'Advanced' },
+    ),
+  ]),
+  ...family(shoulderPress, [
+    variant(
+      'Standing Barbell Overhead Press',
+      'Barbell',
+      'Standing',
+      'Unrack at shoulder height with a shoulder-width grip and stable stance.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Seated Barbell Shoulder Press',
+      'Barbell',
+      'Seated',
+      'Use an upright backed bench inside a rack with safeties set.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Seated Dumbbell Shoulder Press',
+      'Dumbbell',
+      'Seated',
+      'Support the back on an upright bench with dumbbells at shoulder height.',
+      { grip: 'Overhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Standing Dumbbell Shoulder Press',
+      'Dumbbell',
+      'Standing',
+      'Stand with dumbbells at shoulder height and brace the trunk.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Neutral-Grip Dumbbell Shoulder Press',
+      'Dumbbell',
+      'Seated',
+      'Use an upright bench and keep palms facing each other through the press.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Arnold Press',
+      'Dumbbell',
+      'Seated',
+      'Start with palms facing you in front of the shoulders; rotate toward palms forward as you press.',
+      { grip: 'Rotating Grip', variations: ['Rotating press'] },
+    ),
+    variant(
+      'Smith Machine Shoulder Press',
+      'Smith Machine',
+      'Seated',
+      'Position an upright bench so the bar travels in front of the face and set stops.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Selectorized Machine Shoulder Press',
+      'Selectorized Machine',
+      'Seated',
+      'Adjust the seat until handles sit at a comfortable shoulder height.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Plate-Loaded Machine Shoulder Press',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Adjust the seat and load both sides evenly with back supported.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Single-Arm Kettlebell Press',
+      'Kettlebell',
+      'Standing',
+      'Rack a kettlebell at one shoulder with wrist neutral and forearm vertical.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Half-Kneeling Landmine Press',
+      'Landmine',
+      'Half-Kneeling',
+      'Secure the landmine; kneel on the pressing-side knee and press the sleeve forward and up.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral', variations: ['Angled press'] },
+    ),
+    variant(
+      'Pike Push-Up',
+      'Bodyweight',
+      'Pike',
+      'Place hands on the floor with hips raised; lower the head forward and down between the hands.',
+      {
+        difficulty: 'Intermediate',
+        instructions: [
+          'Bend the elbows to lower the head toward the floor while keeping hips high.',
+          'Press the floor away to straighten the arms.',
+        ],
+      },
+    ),
+    variant(
+      'Wall Handstand Push-Up',
+      'Bodyweight',
+      'Inverted',
+      'Establish a controlled wall-supported handstand with space for a safe exit.',
+      {
+        difficulty: 'Advanced',
+        instructions: [
+          'Bend the elbows to lower toward a padded target under control.',
+          'Press back to the handstand without collapsing onto the head.',
+        ],
+        safety: [
+          'Learn handstand balance and exits with coaching first; never rest body weight on the neck.',
+        ],
+      },
+    ),
+  ]),
+  ...family(lateralRaise, [
+    variant(
+      'Standing Dumbbell Lateral Raise',
+      'Dumbbell',
+      'Standing',
+      'Stand tall with dumbbells by the sides and palms facing inward.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Seated Dumbbell Lateral Raise',
+      'Dumbbell',
+      'Seated',
+      'Sit upright with feet supported and dumbbells beside the hips.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Single-Arm Cable Lateral Raise',
+      'Cable Machine',
+      'Standing',
+      'Stand side-on to a low pulley and hold its handle with the far hand.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Leaning Cable Lateral Raise',
+      'Cable Machine',
+      'Standing',
+      'Hold a fixed support with the free hand and lean slightly away from a low pulley.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral', variations: ['Leaning'] },
+    ),
+    variant(
+      'Machine Lateral Raise',
+      'Selectorized Machine',
+      'Seated',
+      'Align shoulders with the machine pivot and place upper arms against the pads.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Resistance Band Lateral Raise',
+      'Resistance Bands',
+      'Standing',
+      'Stand securely on the middle of a band with its ends held by the sides.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+  ]),
+  ...family(rearFly, [
+    variant(
+      'Bent-Over Dumbbell Reverse Fly',
+      'Dumbbell',
+      'Bent-Over',
+      'Hinge at the hips with dumbbells beneath the shoulders and elbows softly bent.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Chest-Supported Dumbbell Reverse Fly',
+      'Dumbbell',
+      'Chest-Supported',
+      'Lie face down on an incline bench and let the arms hang freely.',
+      { grip: 'Neutral Grip', angle: 'Incline' },
+    ),
+    variant(
+      'Reverse Pec Deck',
+      'Selectorized Machine',
+      'Seated',
+      'Face the pad and set the handles at shoulder height for the reverse-fly setting.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Cable Reverse Fly',
+      'Cable Machine',
+      'Standing',
+      'Cross the handles from opposite shoulder-height pulleys and stand centered.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Band Pull-Apart',
+      'Resistance Bands',
+      'Standing',
+      'Hold a light band in front of the chest with arms almost straight.',
+      { grip: 'Overhand Grip', difficulty: 'Beginner' },
+    ),
+  ]),
+  ...family(
+    {
+      ...rearFly,
+      mechanics: 'Compound',
+      instructions: [
+        'Pull the rope toward the forehead with elbows high but comfortable.',
+        'Rotate the forearms back gently, then extend the arms under control.',
+      ],
+      cues: ['Keep the ribs down and use a light load.'],
+      mistakes: ['Leaning back heavily or pulling to the abdomen.'],
+    },
+    [
+      variant(
+        'Cable Face Pull',
+        'Cable Machine',
+        'Standing',
+        'Set a rope attachment near face height and step back into a stable stance.',
+        { grip: 'Neutral Grip' },
+      ),
+      variant(
+        'Band Face Pull',
+        'Resistance Bands',
+        'Standing',
+        'Anchor a light band near face height and hold one end in each hand.',
+        { grip: 'Neutral Grip', difficulty: 'Beginner' },
+      ),
+    ],
+  ),
+]
+
+const curl: Profile = {
+  primaryMuscle: 'Biceps',
+  secondaryMuscles: ['Forearms'],
+  movementPattern: 'Elbow flexion',
+  force: 'Pull',
+  mechanics: 'Isolation',
+  instructions: [
+    'Bend the elbows to curl the resistance toward the shoulders without moving the upper arms significantly.',
+    'Lower until the elbows are comfortably extended, keeping tension controlled.',
+  ],
+  cues: ['Keep the wrists aligned and the torso still.'],
+  mistakes: ['Swinging the hips, lifting the elbows to finish, or dropping the lowering phase.'],
+  safety: [
+    'Use a grip that does not irritate the wrists or elbows; avoid forcefully locking the elbows under load.',
+  ],
+}
+const extension: Profile = {
+  primaryMuscle: 'Triceps',
+  secondaryMuscles: [],
+  movementPattern: 'Elbow extension',
+  force: 'Push',
+  mechanics: 'Isolation',
+  instructions: [
+    'Extend the elbows while keeping the upper arms in their starting position.',
+    'Bend the elbows slowly to return without changing shoulder position.',
+  ],
+  cues: ['Keep wrists neutral and avoid using the torso to move the load.'],
+  mistakes: ['Swinging the shoulders or forcing the elbows into lockout.'],
+  safety: ['Start light and reduce range or change the attachment if elbows hurt.'],
+}
+const squat: Profile = {
+  primaryMuscle: 'Quadriceps',
+  secondaryMuscles: ['Glutes', 'Abdominals'],
+  movementPattern: 'Squat',
+  force: 'Push',
+  mechanics: 'Compound',
+  instructions: [
+    'Bend at the knees and hips to lower through a controlled, comfortable range.',
+    'Push through the whole foot to stand, allowing knees to track with the toes.',
+  ],
+  cues: [
+    'Brace the trunk and keep heels supported.',
+    'Use the depth you can control without losing balance.',
+  ],
+  mistakes: ['Heels lifting unintentionally, knees collapsing inward, or rushing the bottom.'],
+  safety: ['Set rack or machine safeties where available and rehearse the exit before heavy sets.'],
+}
+const hinge: Profile = {
+  primaryMuscle: 'Hamstrings',
+  secondaryMuscles: ['Glutes', 'Lower back', 'Forearms'],
+  movementPattern: 'Hinge',
+  force: 'Pull',
+  mechanics: 'Compound',
+  instructions: [
+    'Push the hips backward with knees softly bent, keeping the load close to the legs.',
+    'Drive the hips forward to stand without leaning back at the finish.',
+  ],
+  cues: ['Keep the trunk braced and stop the descent when hip motion ends.'],
+  mistakes: ['Reaching for the floor by rounding the back or turning the movement into a squat.'],
+  safety: ['Use a controllable load and range; do not force a hamstring stretch.'],
+}
+const lunge: Profile = {
+  primaryMuscle: 'Quadriceps',
+  secondaryMuscles: ['Glutes', 'Hamstrings', 'Abdominals'],
+  movementPattern: 'Lunge',
+  force: 'Push',
+  mechanics: 'Compound',
+  instructions: [
+    'Lower the body by bending both knees while keeping the front foot fully supported.',
+    'Drive through the front foot to return, keeping hips and knees aligned.',
+  ],
+  cues: ['Keep enough side-to-side stance width for balance.'],
+  mistakes: [
+    'Crossing the feet, pushing mainly off the rear foot, or letting the front knee cave inward.',
+  ],
+  safety: [
+    'Use a stable support while learning and choose a step length that does not provoke knee or hip pain.',
+  ],
+}
+const hipExtension: Profile = {
+  primaryMuscle: 'Glutes',
+  secondaryMuscles: ['Hamstrings'],
+  movementPattern: 'Hip extension',
+  force: 'Push',
+  mechanics: 'Isolation',
+  instructions: [
+    'Extend the hips until the trunk and thighs align without arching the lower back.',
+    'Lower the hips under control while keeping the knees aligned with the feet.',
+  ],
+  cues: ['Keep ribs down and finish by squeezing the glutes.'],
+  mistakes: ['Overarching the back, pushing through the toes, or letting the bench slide.'],
+  safety: ['Use a stable support and padding for any load across the hips.'],
+}
+const calf: Profile = {
+  primaryMuscle: 'Calves',
+  secondaryMuscles: [],
+  movementPattern: 'Ankle plantar flexion',
+  force: 'Push',
+  mechanics: 'Isolation',
+  instructions: [
+    'Push through the balls of the feet to raise the heels as far as you can control.',
+    'Lower slowly through a comfortable ankle range without bouncing.',
+  ],
+  cues: ['Keep pressure spread across the forefoot rather than rolling onto the outer edge.'],
+  mistakes: ['Bouncing at the bottom or using the hips to lift the load.'],
+  safety: ['Use stable support and avoid forcing a deep stretch if the Achilles tendon is sore.'],
+}
+
+const armsAndLegs = [
+  ...family(curl, [
+    variant(
+      'Barbell Curl',
+      'Barbell',
+      'Standing',
+      'Hold a straight bar at the thighs with palms up and elbows close to the sides.',
+      { grip: 'Underhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'EZ-Bar Curl',
+      'EZ Bar',
+      'Standing',
+      'Hold the angled grips of an EZ bar in a comfortable palms-up position.',
+      { grip: 'Angled Underhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Standing Dumbbell Curl',
+      'Dumbbell',
+      'Standing',
+      'Stand with dumbbells at the sides and palms facing forward.',
+      { grip: 'Underhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Alternating Dumbbell Curl',
+      'Dumbbell',
+      'Standing',
+      'Hold dumbbells at the sides; curl one arm at a time while the other remains still.',
+      { grip: 'Underhand Grip', laterality: 'Alternating', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Seated Dumbbell Curl',
+      'Dumbbell',
+      'Seated',
+      'Sit upright with feet flat and palms facing forward beside the hips.',
+      { grip: 'Underhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Incline Dumbbell Curl',
+      'Dumbbell',
+      'Seated',
+      'Sit against an incline bench with arms hanging slightly behind the torso.',
+      { grip: 'Underhand Grip', angle: 'Incline' },
+    ),
+    variant(
+      'Dumbbell Hammer Curl',
+      'Dumbbell',
+      'Standing',
+      'Hold dumbbells with palms facing each other throughout the repetition.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Cross-Body Hammer Curl',
+      'Dumbbell',
+      'Standing',
+      'Curl one dumbbell toward the opposite side of the chest with palm facing inward.',
+      { grip: 'Neutral Grip', laterality: 'Alternating', variations: ['Cross-body'] },
+    ),
+    variant(
+      'EZ-Bar Preacher Curl',
+      'EZ Bar',
+      'Seated',
+      'Set the preacher pad below the armpits and keep upper arms supported.',
+      { grip: 'Angled Underhand Grip' },
+    ),
+    variant(
+      'Single-Arm Dumbbell Preacher Curl',
+      'Dumbbell',
+      'Seated',
+      'Support one upper arm on a preacher pad with palm facing upward.',
+      { grip: 'Underhand Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Machine Preacher Curl',
+      'Selectorized Machine',
+      'Seated',
+      'Align elbows with the machine pivot and support the upper arms on its pad.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Dumbbell Concentration Curl',
+      'Dumbbell',
+      'Seated',
+      'Sit with the upper arm braced against the inner thigh and curl one dumbbell.',
+      { grip: 'Underhand Grip', laterality: 'Unilateral', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Dumbbell Spider Curl',
+      'Dumbbell',
+      'Chest-Supported',
+      'Lie face down on an incline bench with upper arms hanging vertically.',
+      { grip: 'Underhand Grip', angle: 'Incline' },
+    ),
+    variant(
+      'Cable Bar Curl',
+      'Cable Machine',
+      'Standing',
+      'Face a low pulley and hold a straight bar with palms up.',
+      { grip: 'Underhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Cable Rope Hammer Curl',
+      'Cable Machine',
+      'Standing',
+      'Hold the ends of a rope on a low pulley with palms facing.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Single-Arm Bayesian Cable Curl',
+      'Cable Machine',
+      'Standing',
+      'Face away from a low pulley so the working upper arm stays slightly behind the torso.',
+      { grip: 'Underhand Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'High Cable Curl',
+      'Cable Machine',
+      'Standing',
+      'Stand between high pulleys with upper arms held out around shoulder height.',
+      { grip: 'Underhand Grip' },
+    ),
+    variant(
+      'Resistance Band Curl',
+      'Resistance Bands',
+      'Standing',
+      'Stand securely on the middle of a band and hold both ends with palms up.',
+      { grip: 'Underhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Barbell Reverse Curl',
+      'Barbell',
+      'Standing',
+      'Hold a light bar with palms down and keep upper arms beside the torso.',
+      {
+        grip: 'Overhand Grip',
+        primaryMuscle: 'Forearms',
+        primaryTargets: ['Brachioradialis'],
+        secondaryMuscles: ['Biceps'],
+      },
+    ),
+    variant(
+      'EZ-Bar Reverse Curl',
+      'EZ Bar',
+      'Standing',
+      'Use the angled grips with palms generally downward and keep elbows still.',
+      {
+        grip: 'Angled Overhand Grip',
+        primaryMuscle: 'Forearms',
+        primaryTargets: ['Brachioradialis'],
+        secondaryMuscles: ['Biceps'],
+      },
+    ),
+    variant(
+      'Zottman Curl',
+      'Dumbbell',
+      'Standing',
+      'Curl palms-up, rotate to palms-down at the top, then lower slowly before resetting.',
+      { grip: 'Rotating Grip', variations: ['Supinated lift', 'Pronated lowering'] },
+    ),
+  ]),
+  ...family(extension, [
+    variant(
+      'Cable Rope Triceps Pushdown',
+      'Cable Machine',
+      'Standing',
+      'Face a high pulley, hold a rope and keep upper arms beside the ribs.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Straight-Bar Triceps Pushdown',
+      'Cable Machine',
+      'Standing',
+      'Hold a high-pulley straight bar with palms down and elbows at the sides.',
+      { grip: 'Overhand Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Reverse-Grip Triceps Pushdown',
+      'Cable Machine',
+      'Standing',
+      'Hold a high-pulley bar palms-up using a light load and neutral wrists.',
+      { grip: 'Underhand Grip' },
+    ),
+    variant(
+      'Single-Arm Cable Pushdown',
+      'Cable Machine',
+      'Standing',
+      'Hold one high-pulley handle and keep the working upper arm beside the torso.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Overhead Cable Triceps Extension',
+      'Cable Machine',
+      'Standing',
+      'Face away from a low pulley with a rope held overhead and upper arms near the ears.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Seated Overhead Dumbbell Triceps Extension',
+      'Dumbbell',
+      'Seated',
+      'Sit upright and hold one dumbbell with both hands behind the head.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Single-Arm Overhead Dumbbell Extension',
+      'Dumbbell',
+      'Seated',
+      'Hold one light dumbbell overhead, then bend the elbow behind the head.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'EZ-Bar Skull Crusher',
+      'EZ Bar',
+      'Lying',
+      'Lie on a flat bench with an EZ bar above the shoulders; lower behind the forehead under control.',
+      {
+        angle: 'Flat',
+        grip: 'Angled Overhand Grip',
+        safety: [
+          'Use a spotter when positioning the bar and never lower an uncontrolled load toward the face.',
+        ],
+      },
+    ),
+    variant(
+      'Lying Dumbbell Triceps Extension',
+      'Dumbbell',
+      'Lying',
+      'Lie on a flat bench and bend the elbows to lower dumbbells beside the head.',
+      { angle: 'Flat', grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Dumbbell Triceps Kickback',
+      'Dumbbell',
+      'Bent-Over',
+      'Brace one hand on a bench and hold the working upper arm alongside the torso.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Cable Triceps Kickback',
+      'Cable Machine',
+      'Bent-Over',
+      'Hinge facing a low pulley and hold the working upper arm beside the torso.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Machine Triceps Extension',
+      'Selectorized Machine',
+      'Seated',
+      'Align elbows with the machine pivot and rest upper arms on its support.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Band Triceps Pushdown',
+      'Resistance Bands',
+      'Standing',
+      'Secure a band to an overhead anchor and keep upper arms beside the torso.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+  ]),
+  ...family({ ...bench, primaryMuscle: 'Triceps', secondaryMuscles: ['Chest', 'Shoulders'] }, [
+    variant(
+      'Close-Grip Barbell Bench Press',
+      'Barbell',
+      'Lying',
+      'Use a flat bench and a grip around shoulder width, not hands touching.',
+      { grip: 'Close Overhand Grip', angle: 'Flat' },
+    ),
+  ]),
+  ...family(
+    {
+      primaryMuscle: 'Forearms',
+      secondaryMuscles: [],
+      movementPattern: 'Wrist flexion',
+      force: 'Pull',
+      mechanics: 'Isolation',
+      instructions: [
+        'Flex the wrists to raise the load while keeping forearms supported.',
+        'Lower slowly into a comfortable wrist extension.',
+      ],
+      cues: ['Only the wrists should move.'],
+      mistakes: ['Lifting the forearms or letting the load roll out of the hands.'],
+      safety: ['Use light resistance and stop if wrists or fingers hurt.'],
+    },
+    [
+      variant(
+        'Seated Barbell Wrist Curl',
+        'Barbell',
+        'Seated',
+        'Rest forearms on the thighs or a bench with palms up and wrists free.',
+        { grip: 'Underhand Grip', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Single-Arm Dumbbell Wrist Curl',
+        'Dumbbell',
+        'Seated',
+        'Support one forearm palm-up on a bench with the wrist just beyond its edge.',
+        { grip: 'Underhand Grip', laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Reverse Dumbbell Wrist Curl',
+        'Dumbbell',
+        'Seated',
+        'Rest forearms palm-down on a bench with wrists free.',
+        {
+          grip: 'Overhand Grip',
+          primaryTargets: ['Forearm extensors'],
+          movementPattern: 'Wrist extension',
+          instructions: [
+            'Extend the wrists to lift the backs of the hands.',
+            'Lower slowly while keeping the forearms still.',
+          ],
+          difficulty: 'Beginner',
+        },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Forearms',
+      secondaryMuscles: ['Back'],
+      movementPattern: 'Grip',
+      force: 'Static',
+      mechanics: 'Isolation',
+      instructions: [
+        'Maintain a firm grip with wrists neutral for a controlled hold.',
+        'Release the load gradually after returning to a supported position.',
+      ],
+      cues: ['Breathe normally and keep shoulders controlled.'],
+      mistakes: ['Letting wrists collapse or holding until the load falls.'],
+      safety: ['Keep feet clear and end the hold before grip failure.'],
+    },
+    [
+      variant(
+        'Thick-Bar Static Hold',
+        'Specialty Bars',
+        'Standing',
+        'Lift an axle bar from rack supports to thigh height and hold it securely.',
+        { grip: 'Overhand Grip', variations: ['Thick handle', 'Static hold'] },
+      ),
+      variant(
+        'Dead Hang',
+        'Bodyweight',
+        'Hanging',
+        'Grip a secure overhead bar and unload the feet with shoulders in a comfortable position.',
+        {
+          grip: 'Overhand Grip',
+          difficulty: 'Beginner',
+          mechanics: 'Not applicable',
+          safety: [
+            'Use a step to mount and dismount; avoid passive hanging if shoulders are unstable.',
+          ],
+        },
+      ),
+    ],
+  ),
+  ...family(squat, [
+    variant(
+      'Bodyweight Squat',
+      'Bodyweight',
+      'Standing',
+      'Stand with feet around shoulder width and toes turned out as comfortable.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Dumbbell Goblet Squat',
+      'Dumbbell',
+      'Standing',
+      'Hold one dumbbell vertically against the chest with both hands.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Kettlebell Goblet Squat',
+      'Kettlebell',
+      'Standing',
+      'Hold the horns of a kettlebell at the chest with elbows pointed down.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'High-Bar Back Squat',
+      'Barbell',
+      'Standing',
+      'Position the bar on the upper trapezius in a rack with safety arms.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Low-Bar Back Squat',
+      'Barbell',
+      'Standing',
+      'Position the bar on the rear-shoulder shelf with rack safeties set.',
+      { grip: 'Overhand Grip', difficulty: 'Advanced', variations: ['Low-bar'] },
+    ),
+    variant(
+      'Barbell Front Squat',
+      'Barbell',
+      'Standing',
+      'Support the bar on the front shoulders with elbows raised and rack safeties set.',
+      { grip: 'Front Rack Grip' },
+    ),
+    variant(
+      'Safety Bar Squat',
+      'Specialty Bars',
+      'Standing',
+      'Use a padded safety squat bar in a rack and hold its forward handles.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Smith Machine Squat',
+      'Smith Machine',
+      'Standing',
+      'Position the bar on the upper back and test a foot position that suits the fixed track.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Barbell Box Squat',
+      'Barbell',
+      'Standing',
+      'Set a stable box at a controllable depth inside a rack; touch down without rocking.',
+      { grip: 'Overhand Grip', variations: ['Box squat'] },
+    ),
+    variant(
+      'Landmine Squat',
+      'Landmine',
+      'Standing',
+      'Secure the landmine and hold the sleeve at chest height with both hands.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Plate-Loaded Hack Squat',
+      'Plate-Loaded Machine',
+      'Standing',
+      'Use the hack-squat sled with back supported, shoulders under pads and stops set.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Pendulum Squat',
+      'Plate-Loaded Machine',
+      'Standing',
+      'Adjust a dedicated pendulum squat machine and test the unloaded arc.',
+      { difficulty: 'Intermediate' },
+    ),
+    variant(
+      'Belt Squat',
+      'Plate-Loaded Machine',
+      'Standing',
+      'Attach the machine belt around the hips and stand on its platform with hand support.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      '45-Degree Leg Press',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Sit in a 45-degree sled leg press with feet on the platform and safety catches ready.',
+      {
+        secondaryMuscles: ['Glutes'],
+        instructions: [
+          'Release the catches and bend knees toward the torso without the pelvis rolling off the pad.',
+          'Press the platform away without snapping the knees straight; re-engage catches before exiting.',
+        ],
+        variations: ['45-degree sled'],
+        difficulty: 'Beginner',
+      },
+    ),
+    variant(
+      'Horizontal Selectorized Leg Press',
+      'Selectorized Machine',
+      'Seated',
+      'Adjust the backrest and seat on a horizontal leg press with feet fully on its platform.',
+      {
+        secondaryMuscles: ['Glutes'],
+        instructions: [
+          'Bend knees while keeping the back and pelvis supported.',
+          'Press through the whole foot to extend the legs without forceful lockout.',
+        ],
+        variations: ['Horizontal leg press'],
+        difficulty: 'Beginner',
+      },
+    ),
+    variant(
+      'Single-Leg Leg Press',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Use a light load on a leg press and keep one foot centered on the platform.',
+      {
+        laterality: 'Unilateral',
+        secondaryMuscles: ['Glutes'],
+        instructions: [
+          'Bend the working knee without rotating or lifting the pelvis.',
+          'Press the platform away through the whole foot without snapping the knee straight.',
+        ],
+      },
+    ),
+    variant(
+      'Assisted Pistol Squat',
+      'Suspension Trainer',
+      'Standing',
+      'Hold straps in front of you, lift one leg and use assistance to squat on the other.',
+      { laterality: 'Unilateral' },
+    ),
+    variant(
+      'Pistol Squat',
+      'Bodyweight',
+      'Standing',
+      'Balance on one leg with the other extended forward and arms out for balance.',
+      { laterality: 'Unilateral', difficulty: 'Advanced' },
+    ),
+  ]),
+  ...family(lunge, [
+    variant(
+      'Bodyweight Split Squat',
+      'Bodyweight',
+      'Split stance',
+      'Start in a stationary staggered stance with rear heel raised.',
+      { laterality: 'Unilateral', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Dumbbell Split Squat',
+      'Dumbbell',
+      'Split stance',
+      'Hold dumbbells at the sides and take a stationary staggered stance.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Dumbbell Bulgarian Split Squat',
+      'Dumbbell',
+      'Split stance',
+      'Rest the rear foot on a stable low bench and hold dumbbells beside the hips.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Smith Machine Bulgarian Split Squat',
+      'Smith Machine',
+      'Split stance',
+      'Support the rear foot on a bench and position the bar across the upper back; set stops.',
+      { grip: 'Overhand Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Dumbbell Reverse Lunge',
+      'Dumbbell',
+      'Standing',
+      'Hold dumbbells beside the body and step one foot backward before lowering.',
+      { grip: 'Neutral Grip', laterality: 'Alternating' },
+    ),
+    variant(
+      'Dumbbell Forward Lunge',
+      'Dumbbell',
+      'Standing',
+      'Hold dumbbells beside the body and step forward before lowering; push back to the start.',
+      { grip: 'Neutral Grip', laterality: 'Alternating' },
+    ),
+    variant(
+      'Dumbbell Walking Lunge',
+      'Dumbbell',
+      'Standing',
+      'Use a clear walking lane; step through into the next lunge after each repetition.',
+      { grip: 'Neutral Grip', laterality: 'Alternating' },
+    ),
+    variant(
+      'Barbell Reverse Lunge',
+      'Barbell',
+      'Standing',
+      'Unrack across the upper back and step backward into each lunge.',
+      { grip: 'Overhand Grip', laterality: 'Alternating', difficulty: 'Advanced' },
+    ),
+    variant(
+      'Lateral Lunge',
+      'Bodyweight',
+      'Standing',
+      'Step sideways, bend the stepping knee and sit the hips back while the other leg stays long.',
+      {
+        laterality: 'Unilateral',
+        secondaryMuscles: ['Glutes', 'Adductors'],
+        variations: ['Lateral'],
+        difficulty: 'Beginner',
+      },
+    ),
+    variant(
+      'Dumbbell Step-Up',
+      'Dumbbell',
+      'Standing',
+      'Place one whole foot on a stable box of manageable height with dumbbells at the sides.',
+      {
+        grip: 'Neutral Grip',
+        laterality: 'Unilateral',
+        instructions: [
+          'Drive through the elevated foot to stand on the box without jumping from the trailing leg.',
+          'Step down slowly and reset before the next repetition.',
+        ],
+      },
+    ),
+  ]),
+  ...family(hinge, [
+    variant(
+      'Barbell Romanian Deadlift',
+      'Barbell',
+      'Standing',
+      'Start standing with a bar at the thighs and knees softly bent.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Dumbbell Romanian Deadlift',
+      'Dumbbell',
+      'Standing',
+      'Stand with dumbbells in front of the thighs and knees softly bent.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Single-Leg Dumbbell Romanian Deadlift',
+      'Dumbbell',
+      'Standing',
+      'Balance on one leg and hold a dumbbell in the opposite hand; let the free leg reach behind.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'B-Stance Romanian Deadlift',
+      'Dumbbell',
+      'Standing',
+      'Use a staggered kickstand stance with most weight on the forward foot.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral', variations: ['B-stance'] },
+    ),
+    variant(
+      'Smith Machine Romanian Deadlift',
+      'Smith Machine',
+      'Standing',
+      'Set the bar at thigh height and align the feet so the fixed path stays close to the legs.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Barbell Good Morning',
+      'Barbell',
+      'Standing',
+      'Place a light bar on the upper back inside a rack, then hinge with soft knees.',
+      { grip: 'Overhand Grip', difficulty: 'Advanced' },
+    ),
+    variant(
+      'Cable Pull-Through',
+      'Cable Machine',
+      'Standing',
+      'Face away from a low pulley with a rope passed between the legs and step clear of the stack.',
+      {
+        grip: 'Neutral Grip',
+        primaryMuscle: 'Glutes',
+        secondaryMuscles: ['Hamstrings', 'Lower back'],
+      },
+    ),
+  ]),
+  ...family(
+    {
+      ...hinge,
+      primaryMuscle: 'Glutes',
+      secondaryMuscles: ['Hamstrings', 'Quadriceps', 'Lower back', 'Forearms'],
+      instructions: [
+        'Brace, push through the floor and extend the knees and hips together, keeping the load close.',
+        'Return the load to the floor under control by bending at the hips and knees, then reset.',
+      ],
+      cues: ['Take slack out of the grip before lifting and keep the trunk stable.'],
+      mistakes: ['Jerking the load off the floor or leaning backward at lockout.'],
+    },
+    [
+      variant(
+        'Conventional Barbell Deadlift',
+        'Barbell',
+        'Standing',
+        'Set the bar over midfoot, hinge down and grip just outside the legs.',
+        { grip: 'Overhand Grip' },
+      ),
+      variant(
+        'Sumo Deadlift',
+        'Barbell',
+        'Standing',
+        'Use a wide stance with toes turned out and grip the bar inside the knees.',
+        { grip: 'Overhand Grip', variations: ['Sumo stance'] },
+      ),
+      variant(
+        'Trap Bar Deadlift',
+        'Specialty Bars',
+        'Standing',
+        'Stand centered inside a trap bar with handles beside the body.',
+        { grip: 'Neutral Grip', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Barbell Rack Pull',
+        'Barbell',
+        'Standing',
+        'Set the bar on secure rack pins below knee height and lift from a braced hinge.',
+        { grip: 'Overhand Grip', variations: ['Elevated start'] },
+      ),
+      variant(
+        'Kettlebell Deadlift',
+        'Kettlebell',
+        'Standing',
+        'Set one kettlebell between the feet and hinge down to grip its handle.',
+        { grip: 'Overhand Grip', difficulty: 'Beginner' },
+      ),
+    ],
+  ),
+  ...family(hipExtension, [
+    variant(
+      'Bodyweight Glute Bridge',
+      'Bodyweight',
+      'Lying',
+      'Lie on the back with knees bent and feet flat near the hips.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Single-Leg Glute Bridge',
+      'Bodyweight',
+      'Lying',
+      'Lie on the back with one foot planted and the other leg lifted.',
+      { laterality: 'Unilateral' },
+    ),
+    variant(
+      'Barbell Hip Thrust',
+      'Barbell',
+      'Seated',
+      'Support the upper back on a fixed bench with a padded bar across the hip crease.',
+      { variations: ['Bench-supported hip thrust'] },
+    ),
+    variant(
+      'Dumbbell Hip Thrust',
+      'Dumbbell',
+      'Seated',
+      'Support the upper back on a bench and secure a padded dumbbell across the hips.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Smith Machine Hip Thrust',
+      'Smith Machine',
+      'Seated',
+      'Fix a bench behind the bar, pad the hip crease and set the stops below working range.',
+      { variations: ['Bench-supported hip thrust'] },
+    ),
+    variant(
+      'Plate-Loaded Hip Thrust',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Use a dedicated hip-thrust machine with its belt or pad secured over the hips.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Cable Glute Kickback',
+      'Cable Machine',
+      'Standing',
+      'Attach an ankle cuff to a low pulley and hold a fixed support facing the machine.',
+      {
+        laterality: 'Unilateral',
+        instructions: [
+          'Move the cuffed leg backward from the hip without arching or twisting the trunk.',
+          'Return the foot toward the start under control.',
+        ],
+        variations: ['Kickback'],
+      },
+    ),
+  ]),
+  ...family(
+    {
+      primaryMuscle: 'Hamstrings',
+      secondaryMuscles: ['Calves'],
+      movementPattern: 'Knee flexion',
+      force: 'Pull',
+      mechanics: 'Isolation',
+      instructions: [
+        'Bend the knees to move the heels toward the hips against resistance.',
+        'Extend the knees slowly without lifting the pelvis or losing control.',
+      ],
+      cues: ['Align the knee with the machine pivot where applicable.'],
+      mistakes: ['Lifting the hips or jerking the load through the first part of the curl.'],
+      safety: ['Adjust pads off the Achilles tendon and use a comfortable knee range.'],
+    },
+    [
+      variant(
+        'Seated Leg Curl',
+        'Selectorized Machine',
+        'Seated',
+        'Adjust the backrest, thigh restraint and lower-leg pad to your leg length.',
+        { difficulty: 'Beginner' },
+      ),
+      variant(
+        'Lying Leg Curl',
+        'Selectorized Machine',
+        'Prone',
+        'Lie face down with knees aligned to the pivot and the roller above the heels.',
+        { difficulty: 'Beginner' },
+      ),
+      variant(
+        'Standing Single-Leg Curl',
+        'Selectorized Machine',
+        'Standing',
+        'Align one knee with the pivot and place the working ankle against the roller.',
+        { laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Cable Standing Leg Curl',
+        'Cable Machine',
+        'Standing',
+        'Face a low pulley with an ankle cuff on one leg and hold stable support.',
+        { laterality: 'Unilateral' },
+      ),
+      variant(
+        'Nordic Hamstring Curl',
+        'Bodyweight',
+        'Kneeling',
+        'Kneel on padding with ankles secured by a rated Nordic station or competent partner.',
+        {
+          difficulty: 'Advanced',
+          instructions: [
+            'Keep hips extended and lower the whole body forward slowly by extending the knees.',
+            'Catch yourself with the hands and use arm assistance to return when needed.',
+          ],
+          safety: [
+            'Use a secure ankle restraint, clear space for the hands and a very small range at first.',
+          ],
+        },
+      ),
+      variant(
+        'Suspension Trainer Leg Curl',
+        'Suspension Trainer',
+        'Lying',
+        'Lie on the back with heels in low straps and hips raised.',
+        { secondaryMuscles: ['Glutes', 'Abdominals'] },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Quadriceps',
+      secondaryMuscles: [],
+      movementPattern: 'Knee extension',
+      force: 'Push',
+      mechanics: 'Isolation',
+      instructions: [
+        'Straighten the knees to raise the lower-leg pad.',
+        'Lower slowly without letting the stack slam.',
+      ],
+      cues: ['Keep the hips and back against the seat.'],
+      mistakes: ['Swinging or lifting the hips to move the pad.'],
+      safety: [
+        'Align knees to the pivot and place the pad above the ankles; use a pain-free range.',
+      ],
+    },
+    [
+      variant(
+        'Seated Leg Extension',
+        'Selectorized Machine',
+        'Seated',
+        'Set the seat and shin pad so the knees align with the machine pivot.',
+        { difficulty: 'Beginner' },
+      ),
+      variant(
+        'Single-Leg Leg Extension',
+        'Selectorized Machine',
+        'Seated',
+        'Set the machine for your leg length and use one leg with a reduced load.',
+        { laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Glutes',
+      secondaryMuscles: [],
+      movementPattern: 'Hip abduction',
+      force: 'Push',
+      mechanics: 'Isolation',
+      instructions: [
+        'Move the working leg or legs away from the midline without twisting the pelvis.',
+        'Return slowly while keeping the torso still.',
+      ],
+      cues: ['Keep movement at the hip, not by leaning the trunk.'],
+      mistakes: ['Swinging or rotating the whole body to move the load.'],
+      safety: ['Use support and a comfortable hip range.'],
+    },
+    [
+      variant(
+        'Seated Hip Abduction',
+        'Selectorized Machine',
+        'Seated',
+        'Sit with the outer thighs against the pads and back supported.',
+        { primaryTargets: ['Gluteus medius', 'Gluteus minimus'], difficulty: 'Beginner' },
+      ),
+      variant(
+        'Standing Cable Hip Abduction',
+        'Cable Machine',
+        'Standing',
+        'Attach a low-pulley cuff to the far ankle and stand side-on holding support.',
+        { primaryTargets: ['Gluteus medius', 'Gluteus minimus'], laterality: 'Unilateral' },
+      ),
+      variant(
+        'Side-Lying Hip Abduction',
+        'Bodyweight',
+        'Side-Lying',
+        'Lie on one side with hips stacked and raise the top leg.',
+        {
+          primaryTargets: ['Gluteus medius', 'Gluteus minimus'],
+          laterality: 'Unilateral',
+          difficulty: 'Beginner',
+        },
+      ),
+      variant(
+        'Banded Lateral Walk',
+        'Resistance Bands',
+        'Standing',
+        'Place a loop band above the knees and take small sideways steps in a shallow squat.',
+        {
+          primaryTargets: ['Gluteus medius', 'Gluteus minimus'],
+          laterality: 'Alternating',
+          variations: ['Lateral steps'],
+          difficulty: 'Beginner',
+        },
+      ),
+    ],
+  ),
+  ...family(calf, [
+    variant(
+      'Standing Bodyweight Calf Raise',
+      'Bodyweight',
+      'Standing',
+      'Stand with feet parallel and hold a stable support.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Single-Leg Dumbbell Calf Raise',
+      'Dumbbell',
+      'Standing',
+      'Hold one dumbbell and use the free hand for balance while standing on one foot.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Standing Machine Calf Raise',
+      'Selectorized Machine',
+      'Standing',
+      'Set the shoulder pads and place the balls of the feet securely on the platform.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Smith Machine Calf Raise',
+      'Smith Machine',
+      'Standing',
+      'Set the bar across the upper back and use a secured low calf platform.',
+      { grip: 'Overhand Grip' },
+    ),
+    variant(
+      'Seated Plate-Loaded Calf Raise',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Sit with knees bent around 90 degrees and the pad above the knees.',
+      { primaryTargets: ['Soleus'], difficulty: 'Beginner' },
+    ),
+    variant(
+      'Seated Dumbbell Calf Raise',
+      'Dumbbell',
+      'Seated',
+      'Sit with knees bent and padded dumbbells held securely on the thighs near the knees.',
+      { primaryTargets: ['Soleus'], difficulty: 'Beginner' },
+    ),
+    variant(
+      'Leg Press Calf Raise',
+      'Plate-Loaded Machine',
+      'Seated',
+      'Use a leg press with safety catches engaged where possible and forefeet securely on the platform.',
+      {
+        variations: ['Leg press platform'],
+        safety: [
+          'Ensure the machine permits calf raises and the feet cannot slip off; never unlock an unsecured heavy sled.',
+        ],
+      },
+    ),
+  ]),
+]
+
+const core: Profile = {
+  primaryMuscle: 'Abdominals',
+  primaryTargets: ['Rectus abdominis', 'Transversus abdominis'],
+  secondaryMuscles: ['Obliques'],
+  movementPattern: 'Core stabilization',
+  force: 'Static',
+  mechanics: 'Not applicable',
+  instructions: [
+    'Brace the trunk and maintain the prescribed position while breathing steadily.',
+    'End the repetition or hold before the lower back sags or the ribs flare.',
+  ],
+  cues: ['Keep the ribs stacked over the pelvis and use a range you can control.'],
+  mistakes: ['Holding the breath throughout or extending the lower back to gain range.'],
+  safety: ['Reduce leverage or range if the back hurts; stop when you lose trunk control.'],
+}
+const crunch: Profile = {
+  primaryMuscle: 'Abdominals',
+  secondaryMuscles: ['Obliques'],
+  movementPattern: 'Spinal flexion',
+  force: 'Pull',
+  mechanics: 'Isolation',
+  instructions: [
+    'Bring the rib cage toward the pelvis by curling the trunk under control.',
+    'Return slowly without pulling on the head or swinging.',
+  ],
+  cues: ['Exhale during the curl and keep the neck comfortable.'],
+  mistakes: ['Yanking the neck or using momentum instead of trunk flexion.'],
+  safety: [
+    'Use a comfortable range and choose a non-flexion core exercise if repeated bending provokes symptoms.',
+  ],
+}
+const carry: Profile = {
+  primaryMuscle: 'Full body',
+  secondaryMuscles: ['Forearms', 'Obliques', 'Shoulders'],
+  movementPattern: 'Loaded carry',
+  force: 'Static',
+  mechanics: 'Compound',
+  instructions: [
+    'Walk with short controlled steps while keeping the load stable and torso tall.',
+    'Stop with control and lower the load safely before grip or posture fails.',
+  ],
+  cues: ['Keep a clear path, shoulders controlled and breathing steady.'],
+  mistakes: ['Rushing, leaning sideways, or holding until the load slips.'],
+  safety: ['Use a clear nonslip lane and keep other people away from the load.'],
+}
+const cardio: Profile = {
+  primaryMuscle: 'Cardio and conditioning',
+  secondaryMuscles: ['Quadriceps', 'Glutes', 'Calves'],
+  movementPattern: 'Cardio and conditioning',
+  force: 'Mixed',
+  mechanics: 'Not applicable',
+  instructions: [
+    'Begin at an easy pace, then increase speed or resistance gradually.',
+    'Maintain a sustainable rhythm and reduce intensity gradually before stopping.',
+  ],
+  cues: ['Keep breathing rhythmic and use a pace appropriate to your conditioning.'],
+  mistakes: ['Starting too hard or letting fatigue compromise movement.'],
+  safety: [
+    'Stop for dizziness, chest pain or unusual shortness of breath; seek medical care for concerning symptoms.',
+  ],
+}
+
+const coreAndConditioning = [
+  ...family(
+    {
+      ...lateralRaise,
+      primaryTargets: ['Anterior deltoid'],
+      movementPattern: 'Shoulder flexion',
+      instructions: [
+        'Raise the arms in front of the body to a comfortable height near shoulder level.',
+        'Lower slowly without leaning backward.',
+      ],
+    },
+    [
+      variant(
+        'Dumbbell Front Raise',
+        'Dumbbell',
+        'Standing',
+        'Hold dumbbells in front of the thighs with palms down.',
+        { grip: 'Overhand Grip', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Single-Arm Cable Front Raise',
+        'Cable Machine',
+        'Standing',
+        'Face away from a low pulley holding one handle beside the thigh.',
+        { grip: 'Neutral Grip', laterality: 'Unilateral' },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Shoulders',
+      primaryTargets: ['Infraspinatus', 'Teres minor'],
+      secondaryMuscles: [],
+      movementPattern: 'Shoulder external rotation',
+      force: 'Pull',
+      mechanics: 'Isolation',
+      instructions: [
+        'Rotate the forearm outward while keeping the elbow next to the ribs.',
+        'Return slowly without turning the torso.',
+      ],
+      cues: ['Use a light load and keep the upper arm still.'],
+      mistakes: ['Pulling the elbow backward or rotating the trunk.'],
+      safety: ['Do not force end-range rotation; this is not a maximal-load exercise.'],
+    },
+    [
+      variant(
+        'Cable External Rotation',
+        'Cable Machine',
+        'Standing',
+        'Stand side-on to an elbow-height pulley and bend the working elbow to 90 degrees.',
+        { grip: 'Neutral Grip', laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Side-Lying Dumbbell External Rotation',
+        'Dumbbell',
+        'Side-Lying',
+        'Lie on the nonworking side with the top elbow against the ribs, bent 90 degrees.',
+        { grip: 'Neutral Grip', laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Band External Rotation',
+        'Resistance Bands',
+        'Standing',
+        'Secure a light band at elbow height with the working elbow bent beside the ribs.',
+        { grip: 'Neutral Grip', laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Back',
+      primaryTargets: ['Upper trapezius'],
+      secondaryMuscles: ['Forearms'],
+      movementPattern: 'Scapular elevation',
+      force: 'Pull',
+      mechanics: 'Isolation',
+      instructions: [
+        'Lift the shoulders toward the ears without bending the elbows.',
+        'Lower slowly to a comfortable resting position.',
+      ],
+      cues: ['Keep the neck neutral and lift straight up.'],
+      mistakes: ['Rolling the shoulders or using the knees to bounce the weight.'],
+      safety: ['Use a controllable load and avoid neck straining.'],
+    },
+    [
+      variant(
+        'Dumbbell Shrug',
+        'Dumbbell',
+        'Standing',
+        'Hold dumbbells beside the hips with palms facing inward.',
+        { grip: 'Neutral Grip', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Barbell Shrug',
+        'Barbell',
+        'Standing',
+        'Hold a barbell in front of the thighs with arms long.',
+        { grip: 'Overhand Grip' },
+      ),
+      variant(
+        'Trap Bar Shrug',
+        'Specialty Bars',
+        'Standing',
+        'Stand inside a trap bar holding its parallel handles at the sides.',
+        { grip: 'Neutral Grip' },
+      ),
+    ],
+  ),
+  ...family(core, [
+    variant(
+      'Forearm Plank',
+      'Bodyweight',
+      'Prone',
+      'Support the body on forearms and toes with elbows below shoulders.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'High Plank',
+      'Bodyweight',
+      'Prone',
+      'Support the body on hands and toes with wrists below shoulders.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Dead Bug',
+      'Bodyweight',
+      'Lying',
+      'Lie on the back with hips and knees bent 90 degrees and arms pointing upward.',
+      {
+        laterality: 'Alternating',
+        difficulty: 'Beginner',
+        instructions: [
+          'Slowly reach one arm and the opposite leg away while keeping the trunk still.',
+          'Return and switch sides without arching the lower back.',
+        ],
+      },
+    ),
+    variant(
+      'Bird Dog',
+      'Bodyweight',
+      'Quadruped',
+      'Start on hands and knees with a neutral spine.',
+      {
+        laterality: 'Alternating',
+        secondaryMuscles: ['Lower back', 'Glutes'],
+        difficulty: 'Beginner',
+        instructions: [
+          'Reach one arm and the opposite leg away without shifting the pelvis.',
+          'Return and switch sides with the trunk still.',
+        ],
+      },
+    ),
+    variant(
+      'Hollow Body Hold',
+      'Bodyweight',
+      'Lying',
+      'Lie on the back and lift shoulders and legs while keeping the lower back gently supported.',
+      { variations: ['Hollow hold'] },
+    ),
+    variant(
+      'Barbell Rollout',
+      'Barbell',
+      'Kneeling',
+      'Kneel on padding and grip a bar fitted with round plates that can roll freely.',
+      {
+        grip: 'Overhand Grip',
+        difficulty: 'Advanced',
+        instructions: [
+          'Roll the bar forward only as far as you can prevent the lower back from arching.',
+          'Pull the bar back toward the knees while maintaining trunk control.',
+        ],
+        safety: ['Check plate clearance and a nonslip floor; start with a short range.'],
+      },
+    ),
+    variant(
+      'Suspension Trainer Fallout',
+      'Suspension Trainer',
+      'Standing',
+      'Face away from the anchor with arms forward and lean slightly into taut straps.',
+      {
+        grip: 'Neutral Grip',
+        difficulty: 'Advanced',
+        instructions: [
+          'Reach the arms forward and overhead while maintaining a rigid trunk.',
+          'Bring the hands back toward shoulder height without arching the back.',
+        ],
+      },
+    ),
+    variant(
+      'Side Plank',
+      'Bodyweight',
+      'Side-Lying',
+      'Support one forearm and the sides of the feet with hips lifted.',
+      {
+        primaryMuscle: 'Obliques',
+        primaryTargets: targets.Obliques,
+        secondaryMuscles: ['Abdominals', 'Glutes'],
+        laterality: 'Unilateral',
+      },
+    ),
+    variant(
+      'Kneeling Side Plank',
+      'Bodyweight',
+      'Side-Lying',
+      'Support one forearm and bent knees with hips lifted.',
+      {
+        primaryMuscle: 'Obliques',
+        primaryTargets: targets.Obliques,
+        secondaryMuscles: ['Abdominals', 'Glutes'],
+        laterality: 'Unilateral',
+        difficulty: 'Beginner',
+      },
+    ),
+  ]),
+  ...family(crunch, [
+    variant(
+      'Floor Crunch',
+      'Bodyweight',
+      'Lying',
+      'Lie on the back with knees bent and hands lightly supporting the head or crossed over the chest.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Kneeling Cable Crunch',
+      'Cable Machine',
+      'Kneeling',
+      'Kneel facing a high pulley with a rope held beside the head; keep hips mostly still.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Machine Abdominal Crunch',
+      'Selectorized Machine',
+      'Seated',
+      'Adjust the seat and pads to the machine instructions and keep feet supported.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Reverse Crunch',
+      'Bodyweight',
+      'Lying',
+      'Lie on the back with knees bent; curl the pelvis toward the ribs rather than swinging the legs.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Decline Crunch',
+      'Bodyweight',
+      'Lying',
+      'Secure the feet on a shallow decline bench and curl only the upper trunk.',
+      { angle: 'Decline' },
+    ),
+    variant(
+      'Hanging Knee Raise',
+      'Bodyweight',
+      'Hanging',
+      'Hang from a secure bar and lift bent knees while curling the pelvis upward.',
+      {
+        grip: 'Overhand Grip',
+        mechanics: 'Compound',
+        secondaryMuscles: ['Obliques', 'Forearms', 'Hip flexors'],
+        instructions: [
+          'Raise the knees and curl the pelvis toward the ribs without swinging.',
+          'Lower the legs slowly to a controlled hang.',
+        ],
+        safety: [
+          'Use a step to mount and stop before grip failure; avoid hanging with unstable shoulders.',
+        ],
+      },
+    ),
+    variant(
+      'Captain Chair Knee Raise',
+      'Bodyweight',
+      'Supported upright',
+      'Support forearms on a captain chair and keep the back against its pad.',
+      {
+        mechanics: 'Compound',
+        secondaryMuscles: ['Obliques', 'Hip flexors'],
+        instructions: [
+          'Lift the knees and gently curl the pelvis toward the ribs.',
+          'Lower without swinging or dropping into the shoulder supports.',
+        ],
+      },
+    ),
+  ]),
+  ...family(
+    {
+      primaryMuscle: 'Obliques',
+      secondaryMuscles: ['Abdominals'],
+      movementPattern: 'Anti-rotation',
+      force: 'Static',
+      mechanics: 'Not applicable',
+      instructions: [
+        'Press the hands straight forward while resisting the sideways pull.',
+        'Bring the hands back to the chest without rotating the hips or ribs.',
+      ],
+      cues: ['Keep the sternum and belt line facing forward.'],
+      mistakes: ['Twisting toward the anchor or leaning sideways.'],
+      safety: ['Use a light enough load to prevent trunk rotation.'],
+    },
+    [
+      variant(
+        'Standing Cable Pallof Press',
+        'Cable Machine',
+        'Standing',
+        'Stand side-on to a chest-height pulley holding one handle in both hands.',
+        { laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Half-Kneeling Pallof Press',
+        'Cable Machine',
+        'Half-Kneeling',
+        'Kneel side-on to a chest-height cable and hold its handle at the sternum.',
+        { laterality: 'Unilateral' },
+      ),
+      variant(
+        'Resistance Band Pallof Press',
+        'Resistance Bands',
+        'Standing',
+        'Stand side-on to a secure chest-height band anchor with hands at the sternum.',
+        { laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Obliques',
+      secondaryMuscles: ['Abdominals', 'Shoulders'],
+      movementPattern: 'Rotation',
+      force: 'Pull',
+      mechanics: 'Compound',
+      instructions: [
+        'Turn through the hips and torso while guiding the handle along the prescribed diagonal.',
+        'Return slowly without forcing the lower back to twist independently.',
+      ],
+      cues: ['Let the feet pivot as needed and keep the arms connected to the torso.'],
+      mistakes: ['Twisting only the lower back or yanking with the arms.'],
+      safety: ['Use a light load and a pain-free rotation range.'],
+    },
+    [
+      variant(
+        'High-to-Low Cable Wood Chop',
+        'Cable Machine',
+        'Standing',
+        'Stand side-on to a high pulley and hold one handle with both hands; move toward the opposite hip.',
+        { laterality: 'Unilateral', variations: ['High-to-low'] },
+      ),
+      variant(
+        'Low-to-High Cable Lift',
+        'Cable Machine',
+        'Standing',
+        'Stand side-on to a low pulley and guide its handle upward across the body.',
+        { laterality: 'Unilateral', variations: ['Low-to-high'] },
+      ),
+      variant(
+        'Landmine Rotation',
+        'Landmine',
+        'Standing',
+        'Secure a landmine and hold the sleeve with both hands, moving it in an arc between the sides.',
+        {
+          laterality: 'Alternating',
+          difficulty: 'Advanced',
+          instructions: [
+            'Pivot through the feet and hips as you lower the sleeve toward one side.',
+            'Guide the sleeve back through the center and toward the other side.',
+          ],
+        },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Lower back',
+      secondaryMuscles: ['Glutes', 'Hamstrings'],
+      movementPattern: 'Hinge',
+      force: 'Pull',
+      mechanics: 'Compound',
+      instructions: [
+        'Hinge at the hips to lower the trunk with the spine held steady.',
+        'Extend the hips until the trunk aligns with the legs, without leaning backward.',
+      ],
+      cues: ['Set the pad below the hip crease so the hips can move.'],
+      mistakes: ['Hyperextending at the top or bouncing out of the bottom.'],
+      safety: ['Secure the feet and use bodyweight before adding resistance.'],
+    },
+    [
+      variant(
+        '45-Degree Back Extension',
+        'Bodyweight',
+        'Prone',
+        'Secure the feet in a 45-degree back-extension bench with the pad below the hips.',
+        { variations: ['45-degree bench'], difficulty: 'Beginner' },
+      ),
+      variant(
+        'Horizontal Back Extension',
+        'Bodyweight',
+        'Prone',
+        'Use a horizontal Roman chair with ankles secured and hip crease clear of the pad.',
+        { variations: ['Horizontal Roman chair'] },
+      ),
+      variant(
+        'Machine Lumbar Extension',
+        'Selectorized Machine',
+        'Seated',
+        'Adjust a dedicated lumbar-extension machine with pelvis restrained as directed.',
+        {
+          movementPattern: 'Spinal extension',
+          mechanics: 'Isolation',
+          secondaryMuscles: [],
+          instructions: [
+            'Extend the trunk through the machine-guided, comfortable range.',
+            'Return slowly without jerking or forcing end range.',
+          ],
+          difficulty: 'Beginner',
+          cues: ['Keep the pelvis against the restraint.'],
+          safety: [
+            'Follow the machine setup instructions; avoid loaded extension if it provokes back symptoms.',
+          ],
+        },
+      ),
+    ],
+  ),
+  ...family(carry, [
+    variant(
+      'Dumbbell Farmer Carry',
+      'Dumbbell',
+      'Walking',
+      'Hold a dumbbell in each hand at the sides in a clear walking lane.',
+      { grip: 'Neutral Grip', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Kettlebell Suitcase Carry',
+      'Kettlebell',
+      'Walking',
+      'Hold one kettlebell beside the hip and resist leaning toward it.',
+      { grip: 'Neutral Grip', laterality: 'Unilateral' },
+    ),
+    variant(
+      'Trap Bar Farmer Carry',
+      'Specialty Bars',
+      'Walking',
+      'Stand inside a trap bar and lift it with the handles alongside the body.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Double Kettlebell Front Rack Carry',
+      'Kettlebell',
+      'Walking',
+      'Rack two kettlebells against the forearms at shoulder height before walking.',
+      { grip: 'Neutral Grip' },
+    ),
+    variant(
+      'Single-Arm Dumbbell Overhead Carry',
+      'Dumbbell',
+      'Walking',
+      'Press one dumbbell overhead and stabilize the shoulder before taking short steps.',
+      {
+        grip: 'Neutral Grip',
+        laterality: 'Unilateral',
+        difficulty: 'Advanced',
+        safety: [
+          'Check overhead clearance and keep the lane empty; lower the load before shoulder control deteriorates.',
+        ],
+      },
+    ),
+  ]),
+  ...family(
+    {
+      primaryMuscle: 'Full body',
+      secondaryMuscles: ['Glutes', 'Hamstrings', 'Shoulders', 'Forearms'],
+      movementPattern: 'Hinge',
+      force: 'Mixed',
+      mechanics: 'Compound',
+      instructions: [
+        'Hike the kettlebell between the legs with a hip hinge.',
+        'Snap the hips forward to float the bell to around chest height, then hinge as it returns.',
+      ],
+      cues: ['Let the hips drive the bell; keep the arms relaxed and trunk braced.'],
+      mistakes: ['Squatting the swing, lifting with the shoulders, or leaning back at the top.'],
+      safety: ['Learn the hinge first and leave ample space in front and behind.'],
+    },
+    [
+      variant(
+        'Two-Hand Kettlebell Swing',
+        'Kettlebell',
+        'Standing',
+        'Stand behind a kettlebell, hinge down and grip its handle with both hands.',
+        { grip: 'Overhand Grip' },
+      ),
+      variant(
+        'Single-Arm Kettlebell Swing',
+        'Kettlebell',
+        'Standing',
+        'Set up as for a swing but grip the bell with one hand and resist trunk rotation.',
+        { grip: 'Overhand Grip', laterality: 'Unilateral', difficulty: 'Advanced' },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Full body',
+      secondaryMuscles: ['Quadriceps', 'Glutes', 'Shoulders', 'Triceps'],
+      movementPattern: 'Vertical pressing',
+      force: 'Push',
+      mechanics: 'Compound',
+      instructions: [
+        'Dip slightly at the knees with torso tall.',
+        'Drive through the legs and press the load overhead, then lower back to the shoulders with control.',
+      ],
+      cues: ['Transfer leg drive into the press without overextending the back.'],
+      mistakes: ['Dipping forward or pressing before the leg drive.'],
+      safety: ['Master a strict press first; use clear overhead space and a manageable load.'],
+    },
+    [
+      variant(
+        'Barbell Push Press',
+        'Barbell',
+        'Standing',
+        'Unrack a bar at the front shoulders with wrists and elbows in a comfortable rack position.',
+        { grip: 'Front Rack Grip', difficulty: 'Advanced' },
+      ),
+      variant(
+        'Dumbbell Push Press',
+        'Dumbbell',
+        'Standing',
+        'Hold two dumbbells at shoulder height in a stable stance.',
+        { grip: 'Neutral Grip' },
+      ),
+      variant(
+        'Dumbbell Thruster',
+        'Dumbbell',
+        'Standing',
+        'Hold dumbbells at shoulder height and begin with a controlled front squat.',
+        {
+          grip: 'Neutral Grip',
+          instructions: [
+            'Squat through a comfortable depth while keeping the torso braced.',
+            'Stand powerfully and continue into an overhead press; return the weights to the shoulders before the next squat.',
+          ],
+          variations: ['Squat to press'],
+        },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Full body',
+      secondaryMuscles: ['Quadriceps', 'Glutes', 'Hamstrings', 'Back', 'Shoulders'],
+      movementPattern: 'Olympic lift',
+      force: 'Mixed',
+      mechanics: 'Compound',
+      instructions: [
+        'Drive through the legs with the bar close, then extend the hips and knees explosively.',
+        'Move under the bar into the receiving position and stand to finish before resetting.',
+      ],
+      cues: ['Keep the bar close and receive it in a balanced position.'],
+      mistakes: ['Pulling early with the arms or chasing the bar forward.'],
+      safety: [
+        'Learn with a qualified coach, an empty bar and a clear lifting platform; practice safe missed lifts.',
+      ],
+    },
+    [
+      variant(
+        'Barbell Power Clean',
+        'Barbell',
+        'Standing',
+        'Set the bar over midfoot; receive the lift on the front shoulders with elbows forward in a partial squat.',
+        { grip: 'Hook Grip', difficulty: 'Advanced', variations: ['Floor start', 'Power catch'] },
+      ),
+      variant(
+        'Barbell Hang Power Clean',
+        'Barbell',
+        'Standing',
+        'Start with the bar above the knees; receive it on the front shoulders in a partial squat.',
+        { grip: 'Hook Grip', difficulty: 'Advanced', variations: ['Hang start', 'Power catch'] },
+      ),
+      variant(
+        'Barbell Power Snatch',
+        'Barbell',
+        'Standing',
+        'Use a wide grip from the floor and receive the bar overhead in a partial squat.',
+        {
+          grip: 'Wide Hook Grip',
+          difficulty: 'Advanced',
+          variations: ['Floor start', 'Overhead catch'],
+        },
+      ),
+    ],
+  ),
+  ...family(cardio, [
+    variant(
+      'Treadmill Walking',
+      'Cardio Equipment',
+      'Walking',
+      'Attach the safety clip and begin walking at a low belt speed.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Incline Treadmill Walking',
+      'Cardio Equipment',
+      'Walking',
+      'Attach the safety clip and add a manageable treadmill incline without leaning on the rails.',
+      { angle: 'Incline', difficulty: 'Beginner' },
+    ),
+    variant(
+      'Treadmill Running',
+      'Cardio Equipment',
+      'Running',
+      'Attach the safety clip and increase belt speed gradually into a comfortable run.',
+      { variations: ['Running'] },
+    ),
+    variant(
+      'Stationary Bike',
+      'Cardio Equipment',
+      'Seated',
+      'Adjust saddle height so the knee stays slightly bent at the bottom of the pedal stroke.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Recumbent Bike',
+      'Cardio Equipment',
+      'Seated',
+      'Adjust the seat distance so the legs do not lock out when pedaling.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Air Bike',
+      'Cardio Equipment',
+      'Seated',
+      'Adjust the saddle and coordinate the moving handles with smooth pedaling.',
+      { secondaryMuscles: ['Quadriceps', 'Glutes', 'Chest', 'Back'] },
+    ),
+    variant(
+      'Rowing Ergometer',
+      'Cardio Equipment',
+      'Seated',
+      'Adjust foot straps and use a moderate damper setting; start with knees bent and arms long.',
+      {
+        grip: 'Overhand Grip',
+        secondaryMuscles: ['Quadriceps', 'Glutes', 'Back'],
+        instructions: [
+          'Drive with the legs, then open the hips and pull the handle toward the lower ribs.',
+          'Recover by extending the arms, hinging forward and then bending the knees.',
+        ],
+      },
+    ),
+    variant(
+      'Elliptical Trainer',
+      'Cardio Equipment',
+      'Standing',
+      'Mount using the fixed handles and start with low resistance.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Stair Climber',
+      'Cardio Equipment',
+      'Standing',
+      'Step onto the stopped machine, hold the rails lightly and begin at low speed.',
+      { difficulty: 'Beginner' },
+    ),
+    variant(
+      'Ski Ergometer',
+      'Cardio Equipment',
+      'Standing',
+      'Stand facing the machine with hands on the overhead handles and knees soft.',
+      {
+        grip: 'Neutral Grip',
+        secondaryMuscles: ['Back', 'Triceps', 'Abdominals'],
+        instructions: [
+          'Pull the handles downward while hinging at the hips and softly bending the knees.',
+          'Stand and recover the arms overhead smoothly for the next stroke.',
+        ],
+      },
+    ),
+    variant(
+      'Jump Rope',
+      'Cardio Equipment',
+      'Standing',
+      'Use a rope sized to your height with clear space overhead and underfoot.',
+      {
+        variations: ['Two-foot bounce'],
+        instructions: [
+          'Turn the rope mainly with the wrists and jump just high enough to clear it.',
+          'Land softly and repeat with a steady rhythm.',
+        ],
+      },
+    ),
+    variant(
+      'Mountain Climbers',
+      'Bodyweight',
+      'Prone',
+      'Start in a high plank with hands below shoulders.',
+      {
+        laterality: 'Alternating',
+        secondaryMuscles: ['Abdominals', 'Shoulders'],
+        instructions: [
+          'Drive one knee toward the chest without lifting or sagging the hips.',
+          'Switch legs under control while keeping shoulders over the hands.',
+        ],
+      },
+    ),
+    variant('Burpee', 'Bodyweight', 'Standing', 'Stand in clear space on a nonslip surface.', {
+      secondaryMuscles: ['Quadriceps', 'Glutes', 'Chest', 'Shoulders'],
+      instructions: [
+        'Squat down, place hands on the floor and step or hop into a plank; perform a controlled push-up.',
+        'Bring feet back under the body, stand and make a small jump with a soft landing.',
+      ],
+      safety: [
+        'Step rather than jump if impact or fatigue compromises control; stop for dizziness or chest pain.',
+      ],
+    }),
+    variant(
+      'Medicine Ball Slam',
+      'Medicine Ball',
+      'Standing',
+      'Use a non-bouncing slam ball and a clear impact-resistant floor.',
+      {
+        secondaryMuscles: ['Abdominals', 'Shoulders', 'Back'],
+        instructions: [
+          'Raise the ball overhead without overextending the back.',
+          'Drive the ball toward the floor using the trunk and arms; squat or hinge to retrieve it after it stops.',
+        ],
+        safety: ['Use a ball designed for slams; rebounding balls can strike the face.'],
+      },
+    ),
+    variant(
+      'Battle Rope Alternating Waves',
+      'Cardio Equipment',
+      'Standing',
+      'Secure a battle rope to a rated low anchor and stand with knees softly bent.',
+      {
+        grip: 'Neutral Grip',
+        laterality: 'Alternating',
+        secondaryMuscles: ['Shoulders', 'Forearms', 'Abdominals'],
+        instructions: [
+          'Raise and lower the arms alternately to send waves toward the anchor.',
+          'Maintain a stable trunk and a rhythm you can sustain without shrugging.',
+        ],
+      },
+    ),
+    variant(
+      'Sled Push',
+      'Cardio Equipment',
+      'Standing',
+      'Load a training sled on a suitable lane and hold its upright handles.',
+      {
+        secondaryMuscles: ['Quadriceps', 'Glutes', 'Calves', 'Shoulders'],
+        instructions: [
+          'Lean forward as a unit and drive through alternating steps to move the sled.',
+          'Maintain firm trunk position and slow down before posture fails.',
+        ],
+      },
+    ),
+  ]),
+]
+
+const hipAccessories = [
+  ...family(
+    {
+      primaryMuscle: 'Adductors',
+      secondaryMuscles: [],
+      movementPattern: 'Hip adduction',
+      force: 'Pull',
+      mechanics: 'Isolation',
+      instructions: [
+        'Bring the working leg or legs toward the midline without rotating the pelvis.',
+        'Return slowly to a comfortable open position.',
+      ],
+      cues: ['Keep the pelvis still and avoid forcing the starting stretch.'],
+      mistakes: ['Bouncing from an overstretched position or using torso momentum.'],
+      safety: ['Use light resistance initially and avoid loading through groin pain.'],
+    },
+    [
+      variant(
+        'Seated Hip Adduction',
+        'Selectorized Machine',
+        'Seated',
+        'Sit with the pads against the inner thighs and set a comfortable starting width.',
+        { difficulty: 'Beginner' },
+      ),
+      variant(
+        'Standing Cable Hip Adduction',
+        'Cable Machine',
+        'Standing',
+        'Stand side-on to a low pulley with its cuff on the near ankle and hold stable support.',
+        { laterality: 'Unilateral' },
+      ),
+      variant(
+        'Side-Lying Hip Adduction',
+        'Bodyweight',
+        'Side-Lying',
+        'Lie on one side with the top foot planted in front and lift the straight lower leg toward the midline.',
+        { laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+      variant(
+        'Short-Lever Copenhagen Plank',
+        'Bodyweight',
+        'Side-Lying',
+        'Rest the top knee on a stable bench and support the torso on the lower forearm.',
+        {
+          secondaryMuscles: ['Obliques'],
+          movementPattern: 'Core stabilization',
+          mechanics: 'Not applicable',
+          force: 'Static',
+          laterality: 'Unilateral',
+          difficulty: 'Advanced',
+          instructions: [
+            'Lift the hips into a straight side-plank position by pressing the top knee into the bench.',
+            'Hold while breathing, then lower under control before alignment fails.',
+          ],
+          safety: [
+            'Start with short holds and secure bench support; stop for groin or shoulder pain.',
+          ],
+        },
+      ),
+    ],
+  ),
+  ...family(
+    {
+      primaryMuscle: 'Hip flexors',
+      secondaryMuscles: ['Abdominals'],
+      movementPattern: 'Hip flexion',
+      force: 'Pull',
+      mechanics: 'Isolation',
+      instructions: [
+        'Raise the working knee in front without leaning backward or rotating the pelvis.',
+        'Lower the leg slowly to the starting position.',
+      ],
+      cues: ['Keep the ribs down and use support for balance.'],
+      mistakes: ['Arching the lower back or swinging the leg.'],
+      safety: ['Use light resistance and stop if the front of the hip pinches.'],
+    },
+    [
+      variant(
+        'Standing Cable Hip Flexion',
+        'Cable Machine',
+        'Standing',
+        'Face away from a low pulley with an ankle cuff attached and hold a stable support.',
+        { laterality: 'Unilateral' },
+      ),
+      variant(
+        'Standing Banded Hip Flexion',
+        'Resistance Bands',
+        'Standing',
+        'Anchor a light band low behind the working ankle and hold support.',
+        { laterality: 'Unilateral', difficulty: 'Beginner' },
+      ),
+    ],
+  ),
+]
+
+export const exerciseCatalog: ReferenceExercise[] = [
+  ...upperBody,
+  ...armsAndLegs,
+  ...coreAndConditioning,
+  ...hipAccessories,
+].sort((left, right) => left.name.localeCompare(right.name))

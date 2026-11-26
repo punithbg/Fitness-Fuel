@@ -23,6 +23,7 @@
   border-right: 1px solid var(--line);
   background: var(--sidebar);
   padding: 35px 20px 22px;
+  overflow-y: auto;
   z-index: 20;
 }
 .brand {
@@ -371,7 +372,7 @@ main {
   }
   .mobile-nav {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     position: fixed;
     inset: auto 0 0;
     background: var(--surface);

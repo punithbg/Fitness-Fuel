@@ -12,10 +12,13 @@ import {
 } from '../../data/backup/foods'
 import { MAX_BACKUP_BYTES, previewMerge } from '../../data/backup/model'
 import { starterFoods } from '../../data/foods/starter'
+import { foodEvidence } from '../../data/foods/evidence'
 import { number, useAction } from '../../shared'
 import { Empty, ErrorMessage, IconButton, PageTitle } from '../../shared/ui'
 import { useAccount } from '../auth/AuthContext'
 import { FoodEditor } from './components/FoodEditor'
+import { FoodEvidence } from './components/FoodEvidence'
+import { FoodPhoto, FoodPhotoAttribution } from './components/FoodPhoto'
 
 type ImportPreview = {
   directory: DirectoryFile
@@ -291,6 +294,14 @@ export default function FoodDirectory({ data }: { data: FitnessData }) {
         {foods.length} {foods.length === 1 ? 'food' : 'foods'}
         {tab === 'starter' ? ' | Approximate reference values; edible portions only.' : ''}
       </p>
+      {tab === 'starter' && (
+        <p className="muted">
+          Starter catalog:{' '}
+          {Object.values(foodEvidence).filter((entry) => entry.status === 'reviewed').length}/
+          {starterFoods.length} five-source numeric profiles. Remaining entries retain their
+          existing values.
+        </p>
+      )}
       {foods.length ? (
         <div
           className="directory-table-scroll"
@@ -315,7 +326,10 @@ export default function FoodDirectory({ data }: { data: FitnessData }) {
               {foods.map((food) => (
                 <tr key={food.id}>
                   <th scope="row">
-                    <strong>{food.name}</strong>
+                    <div className="directory-food-heading">
+                      {tab === 'starter' && <FoodPhoto foodId={food.id} name={food.name} />}
+                      <strong>{food.name}</strong>
+                    </div>
                     {food.archived && <span className="badge">Archived</span>}
                     <span className="directory-food-meta">
                       {food.category || 'Other'} | {food.preparation || 'Unspecified'} | Per{' '}
@@ -330,6 +344,8 @@ export default function FoodDirectory({ data }: { data: FitnessData }) {
                       )}
                       {food.notes && <p>{food.notes}</p>}
                       <p>{food.source || 'User-provided nutrition values.'}</p>
+                      {tab === 'starter' && <FoodPhotoAttribution foodId={food.id} />}
+                      {tab === 'starter' && <FoodEvidence foodId={food.id} />}
                     </details>
                   </th>
                   {nutrientKeys.map((key) => (

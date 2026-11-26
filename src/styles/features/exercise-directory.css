@@ -1,0 +1,253 @@
+.exercise-search-row,
+.exercise-result-heading,
+.exercise-result-actions,
+.exercise-pagination {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.exercise-search-row .search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.exercise-filter-panel {
+  margin: 20px 0;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+}
+.exercise-filter-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.exercise-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.exercise-filter-grid label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.exercise-filter-grid select {
+  width: 100%;
+  min-width: 0;
+}
+.exercise-result-heading {
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.exercise-results {
+  border-top: 1px solid var(--line);
+}
+.exercise-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.exercise-name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.exercise-name:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.exercise-result p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.exercise-result-meta {
+  color: var(--muted);
+}
+.exercise-result-actions {
+  gap: 14px;
+  font-size: 12px;
+}
+.exercise-pagination {
+  justify-content: center;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.exercise-credit {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+.exercise-credit a {
+  text-decoration: underline;
+}
+.exercise-frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.exercise-frames figure {
+  min-width: 0;
+  margin: 0;
+}
+.exercise-frames img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.exercise-frames figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.exercise-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0;
+  gap: 0 24px;
+}
+.exercise-facts > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.exercise-facts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.exercise-facts dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.exercise-guidance section {
+  margin: 24px 0;
+}
+.exercise-guidance h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.exercise-guidance ol,
+.exercise-guidance ul {
+  padding-left: 22px;
+}
+.exercise-guidance li {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.exercise-comparison {
+  overflow: auto;
+  max-width: 100%;
+}
+.exercise-comparison table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.exercise-comparison th,
+.exercise-comparison td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.exercise-comparison thead {
+  background: var(--subtle-surface);
+}
+.exercise-muscles {
+  border-block: 1px solid var(--line);
+  padding-block: 18px;
+  margin-block: 20px;
+}
+.exercise-muscles h3 {
+  font-size: 16px;
+}
+.exercise-muscles p {
+  font-size: 12px;
+  margin-top: 12px;
+}
+.exercise-muscle-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 440px;
+  margin: 16px auto;
+  gap: 20px;
+}
+.exercise-muscle-models figure {
+  margin: 0;
+  min-width: 0;
+}
+.exercise-muscle-models figcaption {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.exercise-muscle-models svg {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.exercise-muscle-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.exercise-muscle-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.exercise-muscle-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+.exercise-muscle-legend .primary {
+  background: var(--primary);
+}
+.exercise-muscle-legend .secondary {
+  background: var(--chart-green);
+}
+@media (max-width: 1000px) {
+  .exercise-filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .exercise-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exercise-result {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .exercise-result-actions {
+    justify-content: space-between;
+  }
+  .exercise-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

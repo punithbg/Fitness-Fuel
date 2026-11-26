@@ -90,6 +90,25 @@ test('cloud sample import uses account storage and survives reload', async ({ pa
   expect(errors).toEqual([])
 })
 
+test('exercise reference selection saves once and is available to workout editors', async ({ page }) => {
+  await login(page, `exercise-directory-${Date.now()}@example.test`)
+  await page.goto('/exercise-directory')
+  await page.getByRole('textbox', { name: 'Search exercise directory' }).fill('barbell flat bench press')
+  const add = page.getByRole('button', { name: 'Add Barbell Flat Bench Press to library', exact: true })
+  await add.click()
+  await expect(page.getByRole('status').filter({ hasText: 'Barbell Flat Bench Press added to your library.' })).toBeVisible()
+  await expect(add).toBeDisabled()
+  await page.reload()
+  await page.getByRole('textbox', { name: 'Search exercise directory' }).fill('barbell flat bench press')
+  await expect(add).toBeDisabled()
+  await page.goto('/library')
+  await page.getByRole('tab', { name: 'Exercises', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Barbell Flat Bench Press', exact: true })).toHaveCount(1)
+  await page.goto('/workouts')
+  await page.getByRole('button', { name: 'Log workout', exact: true }).first().click()
+  await expect(page.getByRole('dialog').locator('option', { hasText: 'Barbell Flat Bench Press' })).toHaveCount(1)
+})
+
 test('personal food directory imports, edits, exports and transfers without overwriting conflicts', async ({ page }) => {
   page.on('dialog', (dialog) => dialog.accept())
   await login(page, `foods-alice-${Date.now()}@example.test`)

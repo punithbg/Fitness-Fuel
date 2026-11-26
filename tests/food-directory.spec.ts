@@ -19,6 +19,25 @@ for (const width of [360, 768, 1440]) {
     const directory = JSON.parse(readFileSync((await download.path())!, 'utf8'))
     expect(directory.format).toBe('form-and-fuel-foods')
     expect(directory.foods).toHaveLength(60)
+    await page.getByRole('textbox', { name: 'Search food directory' }).fill('Apple with skin')
+    await expect(page.locator('.directory-table tbody tr')).toHaveCount(1)
+    const photo = page.getByRole('img', { name: 'Apple with skin reference photograph' })
+    await expect(photo).toBeVisible()
+    await expect
+      .poll(() => photo.evaluate((image) => (image as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0)
+    await page.getByText('Portion & source', { exact: true }).click()
+    const evidence = page.getByRole('region', { name: 'Nutrition evidence' })
+    await expect(evidence).toContainText('Five-source cross-check recorded')
+    await expect(evidence.locator('li')).toHaveCount(5)
+    await expect(
+      page.getByRole('link', { name: 'Abhijit Tembhekar from Mumbai, India' }),
+    ).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    )
+    await page.screenshot({ path: testInfo.outputPath('food-evidence.png'), fullPage: true })
+    await page.getByText('Portion & source', { exact: true }).click()
     await page.getByRole('combobox', { name: 'Food group', exact: true }).selectOption('Chicken')
     await page.getByRole('combobox', { name: 'Preparation', exact: true }).selectOption('Raw')
     await page.getByRole('textbox', { name: 'Search food directory' }).fill('bone-in')
@@ -46,3 +65,40 @@ for (const width of [360, 768, 1440]) {
     expect(errors).toEqual([])
   })
 }
+
+test('food photographs decode with source attribution', async ({ page }, testInfo) => {
+  await page.goto('/food-directory')
+  const response = await page.request.get('/data/foods/sources.json')
+  expect(response.ok()).toBe(true)
+  const sources = await response.json()
+  for (const source of Object.values(sources) as {
+    source: string
+    license: string
+    author: string
+  }[]) {
+    expect(source.source).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+    expect(source.license).not.toBe('')
+    expect(source.author).not.toBe('')
+  }
+  await page.setViewportSize({ width: 1200, height: 900 })
+  await page.evaluate(async (sources: Record<string, { image: string }>) => {
+    const sheet = document.createElement('main')
+    sheet.style.cssText =
+      'display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px;background:white;color:black;font:16px sans-serif'
+    for (const [key, source] of Object.entries(sources)) {
+      const figure = document.createElement('figure')
+      figure.style.margin = '0'
+      const image = document.createElement('img')
+      image.src = source.image
+      image.alt = key
+      image.style.cssText = 'width:100%;height:180px;object-fit:contain'
+      const label = document.createElement('figcaption')
+      label.textContent = key
+      figure.append(image, label)
+      sheet.append(figure)
+    }
+    document.body.replaceChildren(sheet)
+    await Promise.all([...sheet.querySelectorAll('img')].map((image) => image.decode()))
+  }, sources)
+  await page.screenshot({ path: testInfo.outputPath('food-reference-sheet.png'), fullPage: true })
+})

@@ -1,0 +1,192 @@
+{
+  "apple": {
+    "title": "File:Red Apple.jpg",
+    "author": "Abhijit Tembhekar from Mumbai, India",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "image": "/data/foods/images/apple.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "banana": {
+    "title": "File:Banana-Single.jpg",
+    "author": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana-Single.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "/data/foods/images/banana.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "orange": {
+    "title": "File:Orange-Whole-&-Split.jpg",
+    "author": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Orange-Whole-%26-Split.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "/data/foods/images/orange.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Orange-Whole-%26-Split.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "mango": {
+    "title": "File:Mango and cross sections.jpg",
+    "author": "Fir0002",
+    "source": "https://commons.wikimedia.org/wiki/File:Mango_and_cross_sections.jpg",
+    "license": "GFDL 1.2",
+    "licenseUrl": "/data/foods/GFDL-1.2.txt",
+    "image": "/data/foods/images/mango.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Mango_and_cross_sections.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "papaya": {
+    "title": "File:Papaya cut half.jpg",
+    "author": "Maksym Kozlenko",
+    "source": "https://commons.wikimedia.org/wiki/File:Papaya_cut_half.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "/data/foods/images/papaya.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Papaya_cut_half.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "guava": {
+    "title": "File:Guava ID.jpg",
+    "author": "Sakurai Midori",
+    "source": "https://commons.wikimedia.org/wiki/File:Guava_ID.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "/data/foods/images/guava.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/02/Guava_ID.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "watermelon": {
+    "title": "File:Slices of watermelon.jpg",
+    "author": "Funmoring46",
+    "source": "https://commons.wikimedia.org/wiki/File:Slices_of_watermelon.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "/data/foods/images/watermelon.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Slices_of_watermelon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "grapes": {
+    "title": "File:Grapes05.jpg",
+    "author": "Bob Nichols, USDA ARS",
+    "source": "https://commons.wikimedia.org/wiki/File:Crimson_seedless_on_the_vine.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Crimson_seedless_on_the_vine.jpg",
+    "image": "/data/foods/images/grapes.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Crimson_seedless_on_the_vine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "pineapple": {
+    "title": "File:Pineapple (sliced).jpg",
+    "author": "Salil Kumar Mukherjee",
+    "source": "https://commons.wikimedia.org/wiki/File:Pineapple_(sliced).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "/data/foods/images/pineapple.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/39/Pineapple_%28sliced%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "strawberry": {
+    "title": "File:FraiseFruitPhoto.jpg",
+    "author": "FoeNyx, France",
+    "source": "https://commons.wikimedia.org/wiki/File:FraiseFruitPhoto.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "/data/foods/images/strawberry.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/de/FraiseFruitPhoto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "pomegranate": {
+    "title": "File:Pomegranate fruit - whole and piece with arils.jpg",
+    "author": "Fir0002",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "/data/foods/images/pomegranate.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Pomegranate_fruit_-_whole_and_piece_with_arils.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "avocado": {
+    "title": "File:Avocado with cross section edit.jpg",
+    "author": "Muhammad Mahdi Karim",
+    "source": "https://commons.wikimedia.org/wiki/File:Avocado_with_cross_section_edit.jpg",
+    "license": "GFDL 1.2",
+    "licenseUrl": "/data/foods/GFDL-1.2.txt",
+    "image": "/data/foods/images/avocado.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Avocado_with_cross_section_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "carrot-raw": {
+    "title": "File:Carrot.jpg",
+    "author": "Author not specified in source metadata",
+    "source": "https://commons.wikimedia.org/wiki/File:Carrots_with_stems.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Carrots_with_stems.jpg",
+    "image": "/data/foods/images/carrot-raw.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Carrots_with_stems.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "broccoli-raw": {
+    "title": "File:Broccoli and cross section edit.jpg",
+    "author": "Fir0002",
+    "source": "https://commons.wikimedia.org/wiki/File:Broccoli_and_cross_section_edit.jpg",
+    "license": "GFDL 1.2",
+    "licenseUrl": "/data/foods/GFDL-1.2.txt",
+    "image": "/data/foods/images/broccoli-raw.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/03/Broccoli_and_cross_section_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "spinach-raw": {
+    "title": "File:Spinach leaves.jpg",
+    "author": "Nillerdk",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "image": "/data/foods/images/spinach-raw.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Spinach_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "tomato": {
+    "title": "File:Tomato je.jpg",
+    "author": "Softeis",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "/data/foods/images/tomato.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "cucumber": {
+    "title": "File:Cucumber and cross section.jpg",
+    "author": "Fir0002",
+    "source": "https://commons.wikimedia.org/wiki/File:Cucumber_and_cross_section.jpg",
+    "license": "GFDL 1.2",
+    "licenseUrl": "/data/foods/GFDL-1.2.txt",
+    "image": "/data/foods/images/cucumber.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Cucumber_and_cross_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "onion": {
+    "title": "File:Onion on White.JPG",
+    "author": "Colin",
+    "source": "https://commons.wikimedia.org/wiki/File:Onion_on_White.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "/data/foods/images/onion.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/25/Onion_on_White.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  },
+  "cauliflower": {
+    "title": "File:Cauliflower.JPG",
+    "author": "User Anthony DiPierro on en.wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:Cauliflower.JPG",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cauliflower.JPG",
+    "image": "/data/foods/images/cauliflower.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/25/Cauliflower.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "changes": "Wikimedia thumbnail; no additional image alterations."
+  }
+}

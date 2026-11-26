@@ -3,6 +3,7 @@ import { foodSchema, stamp } from '../../domain'
 import { createFoodDirectory, decodeFoodDirectory, foodJournal } from './foods'
 import { createBackup, previewMerge } from './model'
 import { starterFoods } from '../foods/starter'
+import { foodEvidence, publishedFoodProfile } from '../foods/evidence'
 import { decodeWorkbook, encodeWorkbook } from './workbook'
 
 const food = foodSchema.parse({
@@ -22,6 +23,28 @@ const food = foodSchema.parse({
 })
 
 describe('food directory backup', () => {
+  it('publishes one source profile only after five numeric references per nutrient', () => {
+    for (const [key, evidence] of Object.entries(foodEvidence)) {
+      const profile = publishedFoodProfile(key)
+      const entry = starterFoods.find((food) => food.id === `starter-food-v1-${key}`)!
+      expect(entry).toBeDefined()
+      expect(new Set(evidence.records.map((record) => record.source)).size).toBe(5)
+      if (evidence.status === 'reviewed') {
+        expect(Object.values(evidence.numericCoverage).every((count) => count >= 5)).toBe(true)
+        expect(profile?.nutrients).toEqual(
+          evidence.records.find((record) => record.source === 'usda-sr')?.nutrients,
+        )
+        expect(entry.nutrients).toEqual(profile?.nutrients)
+        expect(entry.source).toContain('Five dataset references')
+      } else expect(profile).toBeUndefined()
+    }
+    expect(publishedFoodProfile('watermelon')).toBeUndefined()
+    expect(publishedFoodProfile('unknown')).toBeUndefined()
+    expect(
+      starterFoods.find((food) => food.id === 'starter-food-v1-watermelon')?.nutrients.fiber,
+    ).toBe(0.4)
+  })
+
   it('ships a complete starter catalog with distinct preparations and explicit bone portions', () => {
     expect(starterFoods.length).toBeGreaterThanOrEqual(50)
     expect(foodJournal(starterFoods).foods).toHaveLength(starterFoods.length)

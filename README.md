@@ -74,13 +74,49 @@ Use Git Credential Manager's browser sign-in when prompted. Never embed a token 
 
 Open **Food directory** (`/food-directory`) for the 60-entry starter catalog and **My foods** for your own library. Search by name, filter by group/preparation, add individual starters or merge the complete starter list, and create, edit, favorite, archive or restore your own foods. Foods saved here are immediately available in the food diary and existing Library page. Sign-in is required for personal changes; browsing and exporting starters does not require an account.
 
-The project-owned database is [src/data/foods/starter.ts](src/data/foods/starter.ts). It includes fruits, vegetables, chicken, fish, goat/sheep mutton (boneless and bone-in), raw/cooked variants, eggs prepared several ways, rice and legumes. Every entry has calories, protein, carbs, fat, fiber, sugar, a 100 g basis, serving equivalent, group, preparation and source/portion notes. These are approximate generic reference values, not a certified nutrition dataset or individually verified FoodData Central records. Cuts, recipes, added fats and cooking yields vary; use package labels or a verified reference for precise tracking. Raw entries are nutrition references, not consumption recommendations.
+The project-owned database is [src/data/foods/starter.ts](src/data/foods/starter.ts). It includes fruits, vegetables, chicken, fish, goat/sheep mutton (boneless and bone-in), raw/cooked variants, eggs prepared several ways, rice and legumes. Every entry has calories, protein, carbs, fat, fiber, sugar, a 100 g basis, serving equivalent, group, preparation and source/portion notes. Seventeen entries now use individually cited USDA SR Legacy profiles after comparison with four other databases. The other 43 retain their original approximate values. Neither group is a guarantee of exact composition: cuts, varieties, recipes, added fats and cooking yields vary. Raw entries are nutrition references, not consumption recommendations.
+
+**Portion & source** includes original item-level evidence, numeric coverage, source record IDs, retrieval dates, measurement units and licensing. Nineteen starter foods have locally bundled, visually reviewed photographs with author and license links. Photographs illustrate the named food, not the laboratory sample. Personal foods do not inherit reference images or review labels merely because their IDs match a starter.
 
 All weights are **edible portions** in the listed preparation: bone-in entries require bone weight to be removed before logging. No fixed bone percentage or raw-to-cooked conversion is assumed. Goat and sheep are distinct foods, and egg shell weight is excluded. Fried/scrambled/omelet entries are generic recipe estimates, with cooking fat included.
 
 **Export my food DB** downloads a versioned JSON file containing all personal foods, including archived entries, favorites and metadata. **Import food DB** validates that file and previews missing, identical and conflicting records before merging. Existing conflicts are retained by identifier; diary/workout records are never imported through this food-only action. Imported ownership is always reassigned to the signed-in user. Retry an interrupted merge; completed batches and stable food IDs avoid duplicate foods. These unencrypted files can intentionally be shared with another user. Maximum file size is 20 MB.
 
 The normal **Settings > Download Excel backup** also includes the complete personal food library and its metadata automatically. Its existing restore flow restores foods alongside the rest of the journal. No second database or separate backup step is required. Deploy the updated [firestore.rules](firestore.rules) before using the new metadata fields against a live Firebase project.
+
+## Exercise Directory
+
+Open **Exercise directory** (`/exercise-directory`) to browse the versioned reference catalog without signing in. It includes separate equipment and angle variations, all 15 requested muscle groups, anatomical primary targets, secondary groups, movement patterns, difficulty, body position, grip and laterality. Filter combinations use AND logic; name search matches all typed words. Compare up to three entries and open an entry for setup, movement steps, cues, mistakes and precautions.
+
+The explicit variants and movement-family guidance live in [src/data/exercises/catalog.ts](src/data/exercises/catalog.ts). These are general training references, not personalized prescriptions or an exhaustive list of every gym machine. Technique and machine setup should be reviewed with a qualified trainer. Null angles and grips are intentional; conditioning and static stabilization are not forced into isolation/compound labels. Equipment lists identify the resistance category; benches, racks, pads and other necessary supports are specified in setup.
+
+**Add to library** requires sign-in and saves the selected name, group and guidance through the existing account repository, making it available to workout and routine editors. Stable reference IDs prevent repeat additions; existing matching names (including archived records) are kept. Detailed catalog classifications remain read-only reference data, not new fields in cloud records. Existing exercises and workout snapshots are unchanged.
+
+The catalog contains 275 exercises with 150 visually reviewed, variation-matched demonstration pairs bundled locally. Source records are in [public/data/exercises/sources.json](public/data/exercises/sources.json). They come from [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), published under the [Unlicense](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/LICENSE.md), pinned to commit `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5`. Frames are labeled as reference positions, not animations or guaranteed start/end order. Unmatched exercises have no substituted images. Regenerate the selected downloads with `node scripts/fetch-exercise-images.mjs`.
+
+Front/back anatomical diagrams use the MIT-licensed `react-body-highlighter`. Separate colors identify primary and secondary regions. These are schematic surface regions, not measurements of individual muscle-fiber activation; exact target names remain authoritative. Deep hip flexors have no corresponding surface region. Demonstrations for the remaining 125 exercises and animated movement directions are not complete.
+
+### Nutrition Publication Requirements
+
+The agreed minimum is **five sources per food**. The current research compares UK CoFID 2021, Australian AFCD release 3, New Zealand Concise Tables 14, USDA SR Legacy and the Canadian Nutrient File. Twenty-six foods have manually matched record sets in [src/data/foods/evidence.json](src/data/foods/evidence.json). Seventeen have numeric values for all six nutrients in all five records and use the complete USDA profile, including its original reported precision. No averaging, raw-to-cooked conversion or available-to-total carbohydrate conversion is applied. Canadian records can incorporate USDA measurements: five datasets do not mean five independent laboratory analyses or five agreeing results.
+
+The nine incomplete matched sets retain their old values: watermelon, raw/boiled spinach and roasted drumstick meat have a missing fifth fiber value; raw whole egg, boiled egg, poached egg, raw white and raw yolk contain UK trace markers. `N`, blank and `Tr` are preserved, never silently converted to zero. The roasted-drumstick comparison also exposes an unresolved discrepancy: the stored 175 kcal differs from 155 kcal in the selected USDA/CNF profiles. It remains unchanged pending complete verification.
+
+The other 34 foods have not completed a five-record review. Examples of gaps in these five datasets include the missing NZ guava/papaya/pomegranate entries, absent raw chicken cuts in the concise NZ tables, UK chicken breast/thigh cooking-method mismatches, and incompatible mutton cuts and recipe ingredients. Additional reliable item-level sources are still needed. The broader vegetarian/non-vegetarian recipe expansion and 41 remaining preparation-matched photographs are **not complete**.
+
+Research and regeneration commands:
+
+```sh
+node --use-system-ca scripts/research-food-sources.mjs
+node scripts/review-food-evidence.mjs --inspect "^Egg"
+node --use-system-ca scripts/review-food-evidence.mjs
+node --use-system-ca scripts/review-food-evidence.mjs --publish
+node --use-system-ca scripts/fetch-food-images.mjs
+```
+
+Downloaded research workbooks and candidate lists stay in ignored `backups/food-research`. Candidate retrieval is not verification. Manually review descriptions, portions and nutrient differences before editing the pinned selections in [scripts/review-food-evidence.mjs](scripts/review-food-evidence.mjs). The publication gate checks numeric coverage, not biological accuracy or source independence. New Zealand values are reproduced unchanged, in their original energy/carbohydrate definitions, with attribution and use subject to [NZ Food Composition terms](https://www.foodcomposition.co.nz/terms). Food photo provenance is in [public/data/foods/sources.json](public/data/foods/sources.json); GFDL photographs include the full license text locally. Review regenerated contact sheets before accepting any image substitution.
+
+Before changing or adding reference foods, retain at least five reliable item-level sources, URLs and record IDs, access dates, preparation, edible portion, measurement basis and all six nutrient values. Compare like-for-like species/cuts, raw/uncooked/cooked state and recipe ingredients; distinguish vegetarian and non-vegetarian recipes. Publish a single justified reference profile per **100 g or 100 ml**, not a range or a claim of exact composition. Never infer a g/ml conversion or silently convert raw values into cooked values. Pictures must match the actual food and preparation and carry usable licensing/provenance. Personal foods and historical meal snapshots are not rewritten when reference values change.
 
 ## Two-Week Test Data
 
